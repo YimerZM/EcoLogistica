@@ -1,0 +1,15 @@
+name: green-audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  peso-interfaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: La interfaz sigue siendo liviana
+        run: |
+          python -c "from pathlib import Path; raiz=Path('src/frontend'); total=sum(p.stat().st_size for p in raiz.rglob('*') if p.is_file()); print(total); raise SystemExit(0 if total < 1100000 else 1)"

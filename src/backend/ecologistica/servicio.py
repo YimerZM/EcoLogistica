@@ -8,6 +8,7 @@ from ecologistica.reglas import (
     carga_prohibida,
     coordenada_valida,
     preparar_contador,
+    proponer_paradas,
     registrar_fallo,
 )
 
@@ -131,3 +132,29 @@ class Servicio:
         }
         self.pedidos.append(pedido)
         return pedido
+
+    def proponer_ruta(self, vehiculo_id: int) -> dict:
+        vehiculo = next((v for v in self.vehiculos if v["vehiculo_id"] == vehiculo_id), None)
+        if vehiculo is None:
+            raise ValueError("El vehículo no existe.")
+        paradas = []
+        for pedido in self.pedidos:
+            if pedido["estado"] != "PENDIENTE" or pedido["tipo_carga"] != "GENERAL":
+                continue
+            punto = next((p for p in self.puntos if p["punto_id"] == pedido["punto_id"]), None)
+            if punto is None:
+                continue
+            paradas.append(
+                {
+                    "pedido_id": pedido["pedido_id"],
+                    "nombre": punto["nombre"],
+                    "distrito": punto["distrito"],
+                    "latitud": punto["latitud"],
+                    "longitud": punto["longitud"],
+                    "peso_kg": pedido["peso_kg"],
+                }
+            )
+        propuesta = proponer_paradas(paradas, vehiculo["capacidad_kg"])
+        propuesta["vehiculo_id"] = vehiculo_id
+        propuesta["placa"] = vehiculo["placa"]
+        return propuesta

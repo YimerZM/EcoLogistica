@@ -41,11 +41,29 @@ input, select, button {
 
 button {
   width: fit-content;
-  background: #1f6b45;
+  background: #145c38;
   color: #fff;
   border: 0;
   border-radius: 4px;
   cursor: pointer;
+}
+
+button:focus, input:focus, select:focus, a:focus {
+  outline: 3px solid #0b3d25;
+  outline-offset: 2px;
+}
+
+.saltar {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  background: #145c38;
+  color: #fff;
+  padding: 0.4rem 0.6rem;
+}
+
+.saltar:focus {
+  top: 0.5rem;
 }
 
 .ayuda {

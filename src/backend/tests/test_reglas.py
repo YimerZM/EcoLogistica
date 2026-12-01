@@ -53,6 +53,19 @@ class ServicioTest(unittest.TestCase):
         pedido = servicio.crear_pedido(punto["punto_id"], 10, "GENERAL")
         self.assertEqual(pedido["estado"], "PENDIENTE")
 
+    def test_la_ruta_respeta_capacidad_y_estima_co2_propio(self):
+        servicio = Servicio()
+        vehiculo = servicio.crear_vehiculo("HYB-101", 15)
+        cerca = servicio.crear_punto("Mercado", "Jr. Real", -12.07, -75.21, "Huancayo")
+        lejos = servicio.crear_punto("Plaza", "Av. Huancavelica", -12.09, -75.22, "Chilca")
+        servicio.crear_pedido(lejos["punto_id"], 8, "GENERAL")
+        servicio.crear_pedido(cerca["punto_id"], 8, "GENERAL")
+        propuesta = servicio.proponer_ruta(vehiculo["vehiculo_id"])
+        self.assertEqual(len(propuesta["paradas"]), 1)
+        self.assertEqual(propuesta["paradas"][0]["nombre"], "Mercado")
+        self.assertEqual(len(propuesta["fuera_de_capacidad"]), 1)
+        self.assertGreater(propuesta["kg_co2"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

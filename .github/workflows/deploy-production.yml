@@ -1,0 +1,21 @@
+name: deploy-production
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  verificar-arranque:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: La aplicación responde en local
+        working-directory: src/backend
+        run: |
+          python -m ecologistica &
+          sleep 2
+          python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/')"

@@ -14,9 +14,9 @@ function texto(id, valor) {
 function pintar(id, items, formato) {
   const lista = document.getElementById(id);
   lista.innerHTML = "";
-  items.forEach((item) => {
+  items.forEach((item, indice) => {
     const li = document.createElement("li");
-    li.textContent = formato(item);
+    li.textContent = formato(item, indice);
     lista.appendChild(li);
   });
 }
@@ -35,6 +35,14 @@ async function recargar() {
     opcion.value = p.punto_id;
     opcion.textContent = `${p.nombre} (${p.distrito})`;
     select.appendChild(opcion);
+  });
+  const vehiculosSelect = document.getElementById("select-vehiculo");
+  vehiculosSelect.innerHTML = "";
+  (vehiculos.vehiculos || []).forEach((v) => {
+    const opcion = document.createElement("option");
+    opcion.value = v.vehiculo_id;
+    opcion.textContent = `${v.placa} (${v.capacidad_kg} kg)`;
+    vehiculosSelect.appendChild(opcion);
   });
 }
 
@@ -105,4 +113,24 @@ document.getElementById("form-pedido").addEventListener("submit", async (evento)
   });
   texto("mensaje-op", resultado.mensaje || "Pedido registrado en estado PENDIENTE.");
   if (resultado.ok) await recargar();
+});
+
+document.getElementById("form-ruta").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const datos = new FormData(evento.target);
+  const resultado = await api("/api/rutas", {
+    method: "POST",
+    body: JSON.stringify({ vehiculo_id: Number(datos.get("vehiculo_id")) }),
+  });
+  if (!resultado.ok) {
+    texto("mensaje-op", resultado.mensaje || "No se pudo proponer la ruta.");
+    return;
+  }
+  const propuesta = resultado.propuesta;
+  pintar("lista-ruta", propuesta.paradas || [], (p, i) => `${i + 1}. ${p.nombre} · ${p.distrito} · ${p.peso_kg} kg`);
+  const fuera = (propuesta.fuera_de_capacidad || []).length;
+  texto(
+    "mensaje-op",
+    `Ruta de ${propuesta.placa}: ${propuesta.kilometros} km, ${propuesta.kg_co2} kg CO2, carga ${propuesta.carga_kg} kg. Fuera de capacidad: ${fuera}.`
+  );
 });

@@ -43,6 +43,41 @@ Equipo: ZEVALLOS MELENDRES YIMER EDYSON (director), POMACHAGUA YAPIAS BRYAN ANTO
 3. [03 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint_2/03%20Revisión%20del%20Sprint%20V_1_0_0.md)
 4. [04 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint_2/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 
+### Sprint 3 — Propuesta de ruta, calidad, OWASP y WCAG
+
+1. [01 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2003/01%20Revisión%20del%20Sprint%20V_1_0_0.md)
+2. [02 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2003/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
+3. [03 Calidad de código V_1_0_0](docs/03%20Implementación/Sprint%2003/03%20Calidad%20de%20código%20V_1_0_0.md)
+4. [04 OWASP V_1_0_0](docs/03%20Implementación/Sprint%2003/04%20OWASP%20V_1_0_0.md)
+5. [05 WCAG V_1_0_0](docs/03%20Implementación/Sprint%2003/05%20WCAG%20V_1_0_0.md)
+
+### Sprint 4 — Verificación
+
+1. [01 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2004/01%20Revisión%20del%20Sprint%20V_1_0_0.md)
+2. [02 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2004/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
+3. [03 Analisis PlayWrigth V_1_0_0](docs/03%20Implementación/Sprint%2004/03%20Analisis%20PlayWrigth%20V_1_0_0.md)
+4. [04 Usabilidad V_1_0_0](docs/03%20Implementación/Sprint%2004/04%20Usabilidad%20V_1_0_0.md)
+
+La misma revisión del Sprint 4 está en `docs/03 Inplementación/Sprint 4/` para la ruta que pide la consigna.
+
+### Impacto ambiental
+
+1. [01 Informe de reduccion del impacto ambiental V_1_0_0](docs/03%20Implementación/reduccion%20del%20impacto%20ambiental/01%20Informe%20de%20reduccion%20del%20impacto%20ambiental%20V_1_0_0.md)
+
+## Fase 04: Cierre
+
+1. [01 Reporte de Estado V_1_0_0](docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_0.md)
+2. [02 Reporte de Variación V_1_0_0](docs/04%20Cierre/02%20Reporte%20de%20Variación%20V_1_0_0.md)
+3. [03 Reporte de Análisis de Valor Ganado - EVM V_1_0_0](docs/04%20Cierre/03%20Reporte%20de%20Análisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md)
+4. [04 Tableros de Control - Híbridos V_1_0_0](docs/04%20Cierre/04%20Tableros%20de%20Control%20-%20Híbridos%20V_1_0_0.md)
+5. [05 Radiadores de Información V_1_0_0](docs/04%20Cierre/05%20Radiadores%20de%20Información%20V_1_0_0.md)
+6. [06 Reporte Final del Proyecto V_1_0_0](docs/04%20Cierre/06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md)
+7. [07 Reporte Final de Lecciones Aprendidas V_1_0_0](docs/04%20Cierre/07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md)
+
+## Video
+
+El guion de los cinco minutos está en [GUION_VIDEO.md](docs/05%20Video%20proyecto/GUION_VIDEO.md). El archivo de video lo graba el equipo.
+
 ## Código
 
 - `src/frontend`: interfaz del incremento.
@@ -55,4 +90,8 @@ python -m unittest tests.test_reglas
 python -m ecologistica
 ```
 
-La aplicación queda en http://127.0.0.1:8765. Usuario de prueba del operador: `operador@ecologistica.test` / `operador123`.
+La aplicación queda en http://127.0.0.1:8765. Usuario de prueba del operador: `operador@ecologistica.test` / `operador123`. Hay que escribir la clave en el formulario.
+
+La propuesta de ruta ordena los pedidos pendientes desde el depósito de Huancayo. La distancia es en línea recta y el factor de emisión del equipo es 0,18 kg de CO2 por kilómetro.
+
+Las pruebas de extremo a extremo están en `pruebas/flujo-registro.spec.js`. Para correrlas hace falta Node.js y los navegadores de Playwright. La verificación que no depende de eso es la de unidad.

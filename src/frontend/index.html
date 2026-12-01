@@ -7,17 +7,20 @@
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header>
     <h1>EcoLogística</h1>
     <p>Rutas en El Tambo, Huancayo y Chilca</p>
   </header>
-  <main>
+  <main id="contenido">
     <section id="acceso">
       <h2>Inicio de sesión</h2>
       <p class="ayuda">Al comenzar, el sistema evalúa el contador de intentos. Si el bloqueo de 15 minutos ya venció, lo restablece antes de validar la clave.</p>
       <form id="form-sesion">
-        <label>Correo <input name="email" type="email" value="operador@ecologistica.test" required></label>
-        <label>Clave <input name="password" type="password" value="operador123" required></label>
+        <label for="email">Correo</label>
+        <input id="email" name="email" type="email" autocomplete="username" value="operador@ecologistica.test" required>
+        <label for="clave">Clave</label>
+        <input id="clave" name="password" type="password" autocomplete="current-password" required>
         <button type="submit">Iniciar sesión</button>
       </form>
       <p id="mensaje-sesion" role="status"></p>
@@ -69,6 +72,15 @@
         <button type="submit">Registrar pedido</button>
       </form>
       <ul id="lista-pedidos"></ul>
+
+      <h2>Propuesta de ruta</h2>
+      <p class="ayuda">Ordena los pedidos pendientes con el vecino más cercano desde el depósito de Huancayo. La distancia es en línea recta y el CO2 usa el factor del equipo: 0,18 kg por kilómetro.</p>
+      <form id="form-ruta">
+        <label for="select-vehiculo">Vehículo</label>
+        <select id="select-vehiculo" name="vehiculo_id" required></select>
+        <button type="submit">Proponer ruta</button>
+      </form>
+      <ul id="lista-ruta"></ul>
       <p id="mensaje-op" role="status"></p>
     </section>
   </main>

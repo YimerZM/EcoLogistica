@@ -22,6 +22,9 @@ build/
 *.tmp
 .DS_Store
 Thumbs.db
+playwright-report/
+test-results/
+Cambios/_extract/
 
 # IDE
 .idea/

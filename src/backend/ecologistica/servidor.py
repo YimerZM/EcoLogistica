@@ -3,8 +3,9 @@
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
+from ecologistica.reglas import paginar
 from ecologistica.servicio import Servicio
 
 RAIZ_FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
@@ -19,6 +20,8 @@ class Manejador(BaseHTTPRequestHandler):
         datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(datos)))
         self.end_headers()
         self.wfile.write(datos)
@@ -41,19 +44,29 @@ class Manejador(BaseHTTPRequestHandler):
             return False
         return True
 
+    def _pagina(self) -> int:
+        consulta = parse_qs(urlparse(self.path).query)
+        try:
+            return int(consulta.get("pagina", ["1"])[0])
+        except ValueError:
+            return 1
+
     def do_GET(self):
         ruta = urlparse(self.path).path
         if ruta == "/api/vehiculos":
             if self._exigir_sesion():
-                self._json(200, {"ok": True, "vehiculos": SERVICIO.vehiculos})
+                pagina = paginar(SERVICIO.vehiculos, self._pagina())
+                self._json(200, {"ok": True, "vehiculos": pagina["items"], "paginacion": pagina})
             return
         if ruta == "/api/puntos":
             if self._exigir_sesion():
-                self._json(200, {"ok": True, "puntos": SERVICIO.puntos})
+                pagina = paginar(SERVICIO.puntos, self._pagina())
+                self._json(200, {"ok": True, "puntos": pagina["items"], "paginacion": pagina})
             return
         if ruta == "/api/pedidos":
             if self._exigir_sesion():
-                self._json(200, {"ok": True, "pedidos": SERVICIO.pedidos})
+                pagina = paginar(SERVICIO.pedidos, self._pagina())
+                self._json(200, {"ok": True, "pedidos": pagina["items"], "paginacion": pagina})
             return
         self._estatico(ruta)
 
@@ -92,6 +105,10 @@ class Manejador(BaseHTTPRequestHandler):
                 )
                 self._json(201, {"ok": True, "pedido": creado})
                 return
+            if ruta == "/api/rutas":
+                propuesta = SERVICIO.proponer_ruta(int(cuerpo.get("vehiculo_id", 0)))
+                self._json(200, {"ok": True, "propuesta": propuesta})
+                return
         except (TypeError, ValueError) as exc:
             self._json(400, {"ok": False, "mensaje": str(exc)})
             return
@@ -107,6 +124,8 @@ class Manejador(BaseHTTPRequestHandler):
         datos = archivo.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", tipos.get(archivo.suffix, "application/octet-stream"))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "public, max-age=3600")
         self.send_header("Content-Length", str(len(datos)))
         self.end_headers()
         self.wfile.write(datos)
