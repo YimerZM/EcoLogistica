@@ -6,35 +6,58 @@
 |---|---|
 | Proyecto | EcoLogística |
 | Equipo | Híbridos |
-| Herramienta prevista | Playwright |
-| Versión del documento | 1.0.0 |
-| Fecha | 30/11/2026 |
+| Versión | 1.0.0 |
+| Fecha de ejecución | 30/11/2026 |
 
-El nombre del archivo conserva la grafía pedida por la consigna.
+El nombre del archivo conserva la grafía de la consigna.
 
-## Qué está escrito
+## 1. Configuración del entorno de pruebas
 
-`pruebas/flujo-registro.spec.js` tiene dos casos:
+### 1.1 Arquitectura de carpetas
 
-1. El operador inicia sesión, registra el vehículo HYB-204, un punto en Huancayo, un pedido general y pide la propuesta de ruta. El texto esperado contiene «kg CO2».
-2. Un pedido con tipo explosivo muestra el mensaje RN-016 y no debe quedar planificado.
+| Ruta | Rol |
+|---|---|
+| `pruebas/playwright.config.js` | Abre el panel en `http://localhost:5173` |
+| `pruebas/flujo-registro.spec.js` | Recorre ingreso, pedido prohibido, pedido general y ruta |
+| `pruebas/capturar.mjs` | Guarda las capturas de `evidencias/` |
+| `frontend/` | Panel React que se prueba |
+| `src/backend` | API Python en el puerto 8765 |
 
-`pruebas/playwright.config.js` arranca `python -m ecologistica` y usa `http://127.0.0.1:8765`.
+### 1.2 Navegadores evaluados
 
-## Qué no se afirma
+El 30/11/2026 se ejecutó Chromium, el navegador que instala Playwright en este equipo. Firefox y WebKit no se instalaron en esta corrida, así que no se publican resultados de esos dos.
 
-En esta preparación no se ejecutaron Chromium, Firefox ni WebKit, y no hay capturas de esos navegadores en el repositorio. Por eso este documento no publica TTFB, FCP ni LCP. Inventar esos tres valores rompería la evidencia.
+### 1.3 Cómo ejecutar
 
-La verificación que sí corrió es la de unidad, el 30/11/2026: 8 pruebas, resultado OK.
-
-## Cómo ejecutarlas cuando los navegadores estén instalados
-
-Desde la carpeta `pruebas`, con Node.js:
+Con la API en marcha (`python -m ecologistica` desde `src/backend`) y el panel en marcha (`npm run dev` desde `frontend`):
 
 ```text
-npm install
-npx playwright install
-npx playwright test
+cd pruebas
+npx playwright test flujo-registro.spec.js
 ```
 
-El servidor de la aplicación tiene que poder usar el puerto 8765.
+## 2. Pruebas end-to-end
+
+### 2.1 Caso cubierto
+
+El operador entra con la cuenta de demostración, abre Pedidos, intenta un explosivo y ve RN-016, registra una carga general y pide la ruta hasta leer los kilogramos de CO2.
+
+### 2.2 Resultado
+
+```text
+Running 1 test using 1 worker
+ok 1 flujo-registro.spec.js:3:1 › el operador recorre pedidos y obtiene la ruta del equipo (748ms)
+1 passed (1.6s)
+```
+
+## 3. Rendimiento observado en la misma sesión
+
+No se publicó un Lighthouse inventado. Lo que sí midió `npm run build` está en el informe ambiental: el ingreso no descarga Leaflet; el mapa pesa 43,40 kB gzip y llega al abrir Puntos o Ruta.
+
+## 4. Disponibilidad
+
+Si la API del puerto 8765 no está levantada, el panel no puede iniciar sesión ni proponer la ruta. El flujo de arriba pasó con los dos procesos activos.
+
+## 5. Evidencias
+
+Las capturas de esa sesión están en `evidencias/02-login.png`, `evidencias/04-pedidos.png` y `evidencias/06-ruta.png`.

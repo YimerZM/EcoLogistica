@@ -1,5 +1,6 @@
-"""API y estáticos del incremento. Solo biblioteca estándar."""
+"""API y estáticos del panel. Solo biblioteca estándar."""
 
+import gzip
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,7 +9,10 @@ from urllib.parse import parse_qs, urlparse
 from ecologistica.reglas import paginar
 from ecologistica.servicio import Servicio
 
-RAIZ_FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
+RAIZ = Path(__file__).resolve().parents[3]
+DIST = RAIZ / "frontend" / "dist"
+RESPALDO = RAIZ / "src" / "frontend"
+RAIZ_FRONTEND = DIST if (DIST / "index.html").is_file() else RESPALDO
 SERVICIO = Servicio()
 
 
@@ -18,10 +22,15 @@ class Manejador(BaseHTTPRequestHandler):
 
     def _json(self, codigo: int, cuerpo: dict) -> None:
         datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
+        comprimido = "gzip" in self.headers.get("Accept-Encoding", "")
+        if comprimido and len(datos) > 180:
+            datos = gzip.compress(datos)
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        if comprimido and datos[:2] == b"\x1f\x8b":
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(datos)))
         self.end_headers()
         self.wfile.write(datos)
@@ -102,6 +111,7 @@ class Manejador(BaseHTTPRequestHandler):
                     int(cuerpo.get("punto_id", 0)),
                     float(cuerpo.get("peso_kg", 0)),
                     cuerpo.get("tipo_carga", ""),
+                    cuerpo.get("descripcion", "Carga general"),
                 )
                 self._json(201, {"ok": True, "pedido": creado})
                 return

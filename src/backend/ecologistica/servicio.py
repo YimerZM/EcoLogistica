@@ -18,7 +18,7 @@ def _hash(clave: str) -> str:
 
 
 class Servicio:
-    def __init__(self, ahora=None):
+    def __init__(self, ahora=None, demo=True):
         self._ahora = ahora or datetime.now
         self.usuarios = {}
         self.sesiones = {}
@@ -26,7 +26,8 @@ class Servicio:
         self.puntos = []
         self.pedidos = []
         self._sec = 0
-        self._cargar_demo()
+        if demo:
+            self._cargar_demo()
 
     def _id(self) -> int:
         self._sec += 1
@@ -42,6 +43,32 @@ class Servicio:
             "bloqueado_hasta": None,
             "estado": "ACTIVO",
         }
+        self.crear_vehiculo("HYB-101", 800)
+        self.crear_vehiculo("HYB-220", 1500)
+        puntos = [
+            self.crear_punto("Mercado Modelo", "Jr. Real 450", -12.0685, -75.2048, "Huancayo"),
+            self.crear_punto("Plaza Constitución", "Jr. Lima 100", -12.0698, -75.2086, "Huancayo"),
+            self.crear_punto("Colegio El Tambo", "Av. Mariscal Castilla 210", -12.0552, -75.2348, "El Tambo"),
+            self.crear_punto("Parque Industrial", "Av. Huancavelica 880", -12.0854, -75.1946, "Chilca"),
+        ]
+        cargas = [
+            (12, "5 cajas de víveres"),
+            (23, "4 cajas de abarrotes"),
+            (18, "Fardos de tela"),
+            (30, "Insumos de botica"),
+            (8, "Sobres documentarios"),
+            (15, "Repuestos menores"),
+            (22, "Bidones de agua"),
+            (11, "Paquetes de farmacia"),
+            (19, "Cajas de fruta"),
+            (27, "Herramientas"),
+            (14, "Ropa de temporada"),
+            (16, "Útiles escolares"),
+            (9, "Muestras de laboratorio"),
+            (21, "Carga de almacén"),
+        ]
+        for indice, (peso, texto) in enumerate(cargas):
+            self.crear_pedido(puntos[indice % len(puntos)]["punto_id"], peso, "GENERAL", texto)
 
     def iniciar_sesion(self, email: str, password: str) -> dict:
         ahora = self._ahora()
@@ -112,7 +139,7 @@ class Servicio:
         self.puntos.append(punto)
         return punto
 
-    def crear_pedido(self, punto_id: int, peso_kg: float, tipo_carga: str) -> dict:
+    def crear_pedido(self, punto_id: int, peso_kg: float, tipo_carga: str, descripcion: str = "Carga general") -> dict:
         if carga_prohibida(tipo_carga):
             raise ValueError(
                 "RN-016: no se planifica el transporte de productos peligrosos o prohibidos."
@@ -127,6 +154,7 @@ class Servicio:
             "punto_id": punto_id,
             "distrito": punto["distrito"],
             "peso_kg": peso_kg,
+            "descripcion": descripcion.strip() or "Carga general",
             "tipo_carga": "GENERAL",
             "estado": "PENDIENTE",
         }

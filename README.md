@@ -1,8 +1,42 @@
-# EcoLogistica
+# EcoLogística
 
-Proyecto final. Sistema de optimización de rutas sostenibles para El Tambo, Huancayo y Chilca.
+Panel web del equipo Híbridos para planificar el reparto en El Tambo, Huancayo y Chilca.
 
-Equipo: ZEVALLOS MELENDRES YIMER EDYSON (director), POMACHAGUA YAPIAS BRYAN ANTONY y CAJAMALQUI DAVILA JOSEMARIA PIERO.
+Integrantes: Zevallos Melendres, Yimer Edyson (director), Pomachagua Yapias, Bryan Antony y Cajamalqui Dávila, Josemaria Piero. Taller de Proyectos 2, NRC 30142.
+
+La API está en Python. El panel está en React. La ruta es propia del equipo: vecino más cercano desde el depósito de Huancayo (−12,0689; −75,2103) y 0,18 kg de CO2 por kilómetro. No usa el enrutador de otro grupo del mismo caso.
+
+## Cómo abrirlo
+
+En una terminal, desde `src/backend`:
+
+```text
+python -m unittest tests.test_reglas
+python -m ecologistica
+```
+
+En otra, desde `frontend`:
+
+```text
+npm install
+npm run dev
+```
+
+El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecologistica.test` / `operador123`.
+
+## Qué hace el panel
+
+- Ingreso con bloqueo de 15 minutos evaluado al empezar la sesión.
+- Vehículos, puntos WGS84 y pedidos de carga general.
+- Rechazo de carga prohibida (RN-016) antes de guardar.
+- Pedidos paginados de 12 en 12.
+- Mapa de El Tambo, Huancayo y Chilca, y propuesta de ruta con kilómetros y CO2.
+
+![Ingreso](evidencias/02-login.png)
+
+![Pedidos](evidencias/04-pedidos.png)
+
+![Ruta](evidencias/06-ruta.png)
 
 ## Fase 01: Inicio
 
@@ -80,18 +114,11 @@ El guion de los cinco minutos está en [GUION_VIDEO.md](docs/05%20Video%20proyec
 
 ## Código
 
-- `src/frontend`: interfaz del incremento.
+- `frontend`: panel React del equipo.
 - `src/backend`: reglas, casos de uso y API.
+- `pruebas`: flujo de Playwright que ya pasó en Chromium el 30/11/2026 (1 prueba, 1,6 s).
+- `evidencias`: capturas de esa misma sesión.
 
-Desde `src/backend`:
+## Código heredado del formulario
 
-```text
-python -m unittest tests.test_reglas
-python -m ecologistica
-```
-
-La aplicación queda en http://127.0.0.1:8765. Usuario de prueba del operador: `operador@ecologistica.test` / `operador123`. Hay que escribir la clave en el formulario.
-
-La propuesta de ruta ordena los pedidos pendientes desde el depósito de Huancayo. La distancia es en línea recta y el factor de emisión del equipo es 0,18 kg de CO2 por kilómetro.
-
-Las pruebas de extremo a extremo están en `pruebas/flujo-registro.spec.js`. Para correrlas hace falta Node.js y los navegadores de Playwright. La verificación que no depende de eso es la de unidad.
+`src/frontend` conserva el formulario anterior. El panel vigente es `frontend`.

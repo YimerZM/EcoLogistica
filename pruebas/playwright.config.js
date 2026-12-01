@@ -4,12 +4,12 @@ module.exports = defineConfig({
   testDir: ".",
   timeout: 30000,
   use: {
-    baseURL: "http://127.0.0.1:8765",
+    baseURL: "http://localhost:5173",
   },
   webServer: {
-    command: "python -m ecologistica",
-    cwd: "../src/backend",
-    url: "http://127.0.0.1:8765",
+    command: "npm run dev",
+    cwd: "../frontend",
+    url: "http://localhost:5173",
     reuseExistingServer: true,
   },
 });

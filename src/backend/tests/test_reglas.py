@@ -47,14 +47,15 @@ class ServicioTest(unittest.TestCase):
     def test_pedido_prohibido_no_se_guarda(self):
         servicio = Servicio()
         punto = servicio.crear_punto("Mercado", "Jr. Real", -12.07, -75.21, "Huancayo")
+        antes = len(servicio.pedidos)
         with self.assertRaises(ValueError):
             servicio.crear_pedido(punto["punto_id"], 10, "residuo peligroso")
-        self.assertEqual(servicio.pedidos, [])
+        self.assertEqual(len(servicio.pedidos), antes)
         pedido = servicio.crear_pedido(punto["punto_id"], 10, "GENERAL")
         self.assertEqual(pedido["estado"], "PENDIENTE")
 
     def test_la_ruta_respeta_capacidad_y_estima_co2_propio(self):
-        servicio = Servicio()
+        servicio = Servicio(demo=False)
         vehiculo = servicio.crear_vehiculo("HYB-101", 15)
         cerca = servicio.crear_punto("Mercado", "Jr. Real", -12.07, -75.21, "Huancayo")
         lejos = servicio.crear_punto("Plaza", "Av. Huancavelica", -12.09, -75.22, "Chilca")

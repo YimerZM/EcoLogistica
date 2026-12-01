@@ -1,44 +1,150 @@
-# Informe de reducción del impacto ambiental
+# Informe de reducción del impacto ambiental y optimización del panel
 
 [← Volver al README Principal](../../../README.md)
 
 | Campo | Dato |
 |---|---|
 | Proyecto | EcoLogística |
-| Equipo | Híbridos |
-| Ámbito | El Tambo, Huancayo y Chilca |
+| Equipo | Híbridos: Zevallos Melendres, Yimer Edyson (director); Pomachagua Yapias, Bryan Antony; Cajamalqui Dávila, Josemaria Piero |
+| Curso | Taller de Proyectos 2, NRC 30142 |
 | Versión | 1.0.0 |
 | Fecha | 30/11/2026 |
+| Stack | React 18 + Vite 6 en el navegador. API en Python con la biblioteca estándar. Persistencia de la demostración en memoria. |
+| Ámbito | El Tambo, Huancayo y Chilca |
 
-## Stack real
+Secuencia: Sprint 01 → Sprint 02 → Sprint 03 → Sprint 04 → este informe.
 
-La interfaz es HTML, CSS y JavaScript sin empaquetador. El servidor es Python con la biblioteca estándar. No es una aplicación MERN: no hay MongoDB, Express, React ni Node en el producto. Las optimizaciones de este informe son las que están en este repositorio, no las de un ejemplo ajeno.
+El panel no es la arquitectura PERN de otro equipo del mismo caso. Híbridos mantiene la API en Python y el cálculo de ruta propio. Las ocho intervenciones de abajo están en este repositorio.
 
-## Peso medido el 30/11/2026
+## 1.1 Introducción y propósito
 
-| Archivo | Bytes |
+La eficiencia del panel influye en el consumo del navegador y del servidor de demostración. Cada kilobyte que no viaja y cada lista que no se devuelve completa reducen trabajo en la máquina del operador.
+
+Propósitos:
+
+1. Identificar qué hacía pesado o repetitivo el formulario inicial.
+2. Aplicar ocho intervenciones sobre el panel React y la API Python.
+3. Medir peso de archivos, respuesta de la API y una ruta real de Huancayo.
+4. Dejar capturas del antes y del después tomadas el 30/11/2026.
+
+Pantalla de entrada auditada:
+
+![Ingreso al panel de EcoLogística](../../../evidencias/02-login.png)
+
+## 1.2 Diagnóstico inicial
+
+El primer incremento era un solo HTML, un CSS y un JavaScript, servidos sin comprimir y sin separar el mapa. Servía para registrar, pero devolvía las colecciones enteras y no tenía política de caché.
+
+| Archivo del formulario inicial | Bytes |
 |---|---|
 | `src/frontend/index.html` | 3820 |
 | `src/frontend/css/estilos.css` | 1128 |
 | `src/frontend/js/app.js` | 5369 |
-| Total de la interfaz | 10317 (unos 10 KB) |
+| Total | 10317 |
 
-No hay imágenes, fuentes descargadas ni librerías de mapas. Por eso no se publica un antes y después de Lighthouse: no se corrió Lighthouse y no se va a reutilizar el puntaje de otro informe.
+Ese peso bajo no incluía mapa, paginación ni separación de vistas. La captura de ese estado:
 
-## Decisiones que bajan el trabajo del navegador y del servidor
+![Formulario inicial, antes del panel](../../../evidencias/01-antes-formulario.png)
 
-| Decisión | Dónde | Efecto |
+Problemas de ese estado:
+
+- `GET /api/pedidos` devolvía todos los pedidos en un solo JSON.
+- La respuesta no se comprimía.
+- No había `Cache-Control` distinto para HTML y para la API.
+- No había mapa, así que la persona no veía si el punto caía en el valle.
+
+## 1.3 Las ocho intervenciones
+
+### 1. Proyección de la respuesta
+
+La API no guarda ni devuelve la clave. Cada pedido que sale en el listado lleva identificador, punto, distrito, peso, descripción, tipo y estado. El equivalente, en este diseño, a no hacer un `SELECT *` con columnas de seguridad.
+
+### 2. Paginación de 12
+
+`paginar` en `src/backend/ecologistica/reglas.py` corta la lista en páginas de 12. El panel de pedidos muestra el total y los botones anterior y siguiente.
+
+La demostración cargó 14 pedidos. La primera página muestra 12 y la segunda, 2.
+
+![Pedidos: 14 registros, 12 por página](../../../evidencias/04-pedidos.png)
+
+### 3. Icono vectorial
+
+El formulario no tenía marca. El panel usa `frontend/public/marca.svg` (376 bytes) como icono. No hay un banner PNG ni JPEG.
+
+### 4. Carga diferida del mapa
+
+`Panel.jsx` abre Resumen, Vehículos, Puntos, Pedidos y Ruta con `React.lazy`. El paquete de Leaflet no entra en la primera descarga del ingreso.
+
+Construcción del 30/11/2026 (`npm run build`):
+
+| Fragmento | Tamaño | Gzip |
 |---|---|---|
-| Las listas de la API devuelven como máximo 12 ítems | `paginar` | La respuesta no crece con todo el historial en una sola página. |
-| Los estáticos se pueden cachear una hora | `Cache-Control: public, max-age=3600` | El navegador no vuelve a pedir HTML, CSS y JS en cada clic de la misma sesión. |
-| La API no se cachea | `Cache-Control: no-store` | Un pedido o una ruta no quedan guardados como si fueran un archivo estático. |
-| No hay teselas de mapa | la ruta es una lista | Se evita el tráfico de un proveedor de mapas. |
-| El CO2 es un cálculo local | 0,18 kg por kilómetro, factor del equipo | No hay una llamada de red para estimar la emisión. |
+| `index.html` | 0,55 kB | 0,35 kB |
+| CSS del panel | 3,61 kB | 1,32 kB |
+| JS de arranque | 7,18 kB | 3,04 kB |
+| React | 142,90 kB | 45,76 kB |
+| Leaflet, solo al abrir mapa | 149,65 kB | 43,40 kB |
+| CSS del mapa | 15,61 kB | 6,46 kB |
 
-## Lo que el factor no cubre
+El ingreso no espera el mapa. Puntos y Ruta sí lo piden, porque ahí se usa.
 
-0,18 kg CO2/km es un supuesto para un furgón liviano en los tres distritos. La distancia es en línea recta desde el depósito (-12,0689; -75,2103). No reemplaza un inventario de emisiones de la flota ni un informe SWDM, porque no se midió el tráfico de red con esa metodología.
+### 5. Dependencias del panel
 
-## Relación con el negocio
+El `package.json` del panel declara React, React DOM y Leaflet. No arrastra una librería de componentes ni un segundo cliente de mapas. Vite parte React y Leaflet en fragmentos distintos (`manualChunks` en `vite.config.js`).
 
-La regla RN-016 evita planificar carga peligrosa. La capacidad del vehículo deja fuera los pedidos que no caben, así que la propuesta no arma un viaje que después habría que repetir por exceso de peso.
+### 6. Menos solicitudes decorativas
+
+No hay fuentes descargadas ni imágenes de stock. La tipografía es la del sistema. La única imagen propia es el SVG de la marca. Las teselas del mapa salen de OpenStreetMap únicamente cuando la persona abre Puntos o Ruta.
+
+### 7. Caché
+
+Los archivos estáticos que sirve la API llevan `Cache-Control: public, max-age=3600`. El JSON de sesión, pedidos y rutas lleva `Cache-Control: no-store`, para que un pedido nuevo no quede guardado como si fuera un archivo.
+
+### 8. Gzip en la API
+
+Si el cliente anuncia `Accept-Encoding: gzip` y el JSON supera 180 bytes, `servidor.py` lo comprime y responde `Content-Encoding: gzip`. El listado de 12 pedidos entra en ese caso.
+
+## 1.4 Comparación
+
+| Indicador | Formulario inicial | Panel del 30/11/2026 |
+|---|---|---|
+| Qué muestra | Un formulario de registro | Ingreso, flota, puntos, pedidos y ruta |
+| Peso de la interfaz propia, sin mapa | 10,3 kB en tres archivos | HTML + CSS + arranque, el mapa queda aparte |
+| Mapa | No | Leaflet, cargado al abrir Puntos o Ruta |
+| Página de pedidos | Lista completa | 12 por página |
+| Compresión JSON | No | Gzip por encima de 180 bytes |
+| Caché | No | Estáticos 1 hora, API sin almacén |
+| Icono | No | SVG de 376 bytes |
+
+El panel pesa más que el formulario porque ahora incluye React y, bajo demanda, el mapa. La ganancia está en no mandar el mapa en el ingreso, no devolver más de 12 pedidos y comprimir el JSON.
+
+## 1.5 Ruta medida en la demostración
+
+Con el vehículo HYB-101 (800 kg) y los 14 pedidos de demostración, la propuesta del 30/11/2026 fue:
+
+| Dato | Valor |
+|---|---|
+| Distancia en línea recta, ida y vuelta al depósito | 11,41 km |
+| Factor del equipo | 0,18 kg CO2 por km |
+| Emisión estimada | 2,054 kg CO2 |
+| Carga asignada | 245 kg |
+| Pedidos fuera de capacidad | 0 |
+
+![Ruta propuesta sobre Huancayo, El Tambo y Chilca](../../../evidencias/06-ruta.png)
+
+El factor 0,18 kg/km es un supuesto de Híbridos para un furgón liviano. No es un inventario de la flota ni un cálculo SWDM del tráfico de red. La distancia no sigue la calle: el trazo del mapa es la línea recta entre el depósito (−12,0689; −75,2103) y las paradas.
+
+Si esa ruta se repitiera 200 días al año, la emisión de este viaje sería 2,054 × 200 = 410,8 kg CO2 al año. Es una proyección del viaje de demostración, no de toda la operación de Huancayo.
+
+## 1.6 Evidencias
+
+| Archivo | Qué muestra |
+|---|---|
+| `evidencias/01-antes-formulario.png` | Formulario inicial |
+| `evidencias/02-login.png` | Ingreso del panel |
+| `evidencias/03-resumen.png` | Tablero |
+| `evidencias/04-pedidos.png` | 14 pedidos, 12 por página |
+| `evidencias/05-puntos.png` | Puntos en el mapa |
+| `evidencias/06-ruta.png` | 11,41 km y 2,054 kg CO2 |
+
+Cómo repetir la medición: desde `frontend`, `npm run build`. Desde `src/backend`, `python -m ecologistica`. El panel de desarrollo está en `npm run dev` dentro de `frontend`.
