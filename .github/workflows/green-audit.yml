@@ -12,4 +12,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: La interfaz sigue siendo liviana
         run: |
-          python -c "from pathlib import Path; raiz=Path('src/frontend'); total=sum(p.stat().st_size for p in raiz.rglob('*') if p.is_file()); print(total); raise SystemExit(0 if total < 1100000 else 1)"
+          python -c "from pathlib import Path; raiz=Path('frontend'); skip={'node_modules','dist'}; total=sum(p.stat().st_size for p in raiz.rglob('*') if p.is_file() and not (set(p.parts)&skip)); print(total); raise SystemExit(0 if total < 1100000 else 1)"

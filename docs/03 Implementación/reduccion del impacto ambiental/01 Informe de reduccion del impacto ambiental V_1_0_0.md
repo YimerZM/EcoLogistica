@@ -1,6 +1,6 @@
 # Informe de reducción del impacto ambiental y optimización del panel
 
-[← Volver al README Principal](../../../README.md)
+[← Volver al README Principal](../../../README.md) · [Estándares →](<02 Estandares Ingeniería de software V_1_0_0.md>)
 
 | Campo | Dato |
 |---|---|

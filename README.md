@@ -95,6 +95,7 @@ El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecol
 ### Impacto ambiental
 
 1. [01 Informe de reduccion del impacto ambiental V_1_0_0](docs/03%20Implementación/reduccion%20del%20impacto%20ambiental/01%20Informe%20de%20reduccion%20del%20impacto%20ambiental%20V_1_0_0.md)
+2. [02 Estandares Ingeniería de software V_1_0_0](docs/03%20Implementación/reduccion%20del%20impacto%20ambiental/02%20Estandares%20Ingeniería%20de%20software%20V_1_0_0.md)
 
 ## Fase 04: Cierre
 
