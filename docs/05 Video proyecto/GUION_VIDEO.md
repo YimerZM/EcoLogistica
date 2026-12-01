@@ -4,11 +4,11 @@
 
 Duración objetivo: 5 minutos. Lo graba el equipo Híbridos. Este archivo no reemplaza el video.
 
-## Minuto 1 — qué es
+## Segmento A — Elevator Pitch (~1:00)
 
 EcoLogística ayuda a planificar el reparto en El Tambo, Huancayo y Chilca. El equipo es Híbridos: Yimer Edyson Zevallos Melendres, Bryan Antony Pomachagua Yapias y Josemaria Piero Cajamalqui Dávila. El incremento registra la operación y propone una ruta. No muestra el mapa de calles.
 
-## Minutos 2 a 5 — demostración
+## Segmento B — Demostración funcional (~4:00)
 
 1. Abrir http://127.0.0.1:8765 con el servidor ya iniciado.
 2. Entrar con operador@ecologistica.test y la clave operador123. Decir que, al empezar, el sistema revisa si el bloqueo de 15 minutos ya venció.
@@ -19,7 +19,7 @@ EcoLogística ayuda a planificar el reparto en El Tambo, Huancayo y Chilca. El e
 7. Pulsar «Proponer ruta» y leer kilómetros, kg de CO2 y los pedidos que no cupieron.
 8. Cerrar diciendo qué no está: mapa de calles, reoptimización e indicadores.
 
-## Antes de grabar
+## Checklist de grabación
 
 Desde `src/backend`:
 

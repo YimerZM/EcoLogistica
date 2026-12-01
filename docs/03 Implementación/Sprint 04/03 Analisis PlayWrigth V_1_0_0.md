@@ -36,13 +36,17 @@ cd pruebas
 npx playwright test flujo-registro.spec.js
 ```
 
-## 2. Pruebas end-to-end
+## 2. Pruebas End-to-End (E2E)
 
-### 2.1 Caso cubierto
+### 2.1 Casos críticos cubiertos
 
 El operador entra con la cuenta de demostración, abre Pedidos, intenta un explosivo y ve RN-016, registra una carga general y pide la ruta hasta leer los kilogramos de CO2.
 
-### 2.2 Resultado
+### 2.2 Fragmento representativo
+
+El caso vive en `pruebas/flujo-registro.spec.js`. Entra con la cuenta de demostración, comprueba el texto «12 por página», rechaza el tipo explosivo y espera «kg CO2» después de proponer la ruta.
+
+### 2.3 Resultados de ejecución (30/11/2026)
 
 ```text
 Running 1 test using 1 worker
@@ -50,11 +54,11 @@ ok 1 flujo-registro.spec.js:3:1 › el operador recorre pedidos y obtiene la rut
 1 passed (1.6s)
 ```
 
-## 3. Rendimiento observado en la misma sesión
+## 3. Monitoreo de rendimiento
 
 No se publicó un Lighthouse inventado. Lo que sí midió `npm run build` está en el informe ambiental: el ingreso no descarga Leaflet; el mapa pesa 43,40 kB gzip y llega al abrir Puntos o Ruta.
 
-## 4. Disponibilidad
+## 4. Disponibilidad y resiliencia
 
 Si la API del puerto 8765 no está levantada, el panel no puede iniciar sesión ni proponer la ruta. El flujo de arriba pasó con los dos procesos activos.
 

@@ -6,6 +6,8 @@ Integrantes: Zevallos Melendres, Yimer Edyson (director), Pomachagua Yapias, Bry
 
 La API está en Python. El panel está en React. La ruta es propia del equipo: vecino más cercano desde el depósito de Huancayo (−12,0689; −75,2103) y 0,18 kg de CO2 por kilómetro. No usa el enrutador de otro grupo del mismo caso.
 
+Para recorrer toda la documentación en orden, el índice está en [docs/00 Índice de documentación.md](docs/00%20Índice%20de%20documentación.md).
+
 ## Cómo abrirlo
 
 En una terminal, desde `src/backend`:
@@ -84,6 +86,7 @@ El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecol
 3. [03 Calidad de código V_1_0_0](docs/03%20Implementación/Sprint%2003/03%20Calidad%20de%20código%20V_1_0_0.md)
 4. [04 OWASP V_1_0_0](docs/03%20Implementación/Sprint%2003/04%20OWASP%20V_1_0_0.md)
 5. [05 WCAG V_1_0_0](docs/03%20Implementación/Sprint%2003/05%20WCAG%20V_1_0_0.md)
+6. [08 Evidencia cobertura Sonar V_1_0_0](docs/03%20Implementación/Sprint%2003/08%20Evidencia%20cobertura%20Sonar%20V_1_0_0.md)
 
 ### Sprint 4 — Verificación
 

@@ -1,4 +1,4 @@
-# Reporte Final del Proyecto
+# Reporte Final del Proyecto (Final Project Report)
 
 [← Volver al README Principal](../../README.md)
 
@@ -7,27 +7,35 @@
 | Proyecto | EcoLogística |
 | Equipo | Híbridos |
 | Director | Zevallos Melendres, Yimer Edyson |
-| Integrantes | Pomachagua Yapias, Bryan Antony; Cajamalqui Dávila, Josemaria Piero |
-| Asignatura | Taller de Proyectos 2 — Ingeniería de Sistemas e Informática, NRC 30142 |
 | Versión | 1.0.0 |
 | Fecha | 30/11/2026 |
 
-## Qué es el producto
+## 1. Descripción General del Proyecto
 
-EcoLogística es un sistema web para planificar reparto en El Tambo, Huancayo y Chilca. El contratante y el responsable de operaciones necesitan bajar distancia, tiempo, combustible y emisión frente a una planilla manual. El incremento entregado registra vehículos, puntos y pedidos, rechaza la carga prohibida y propone un orden de paradas.
+EcoLogística planifica el reparto en El Tambo, Huancayo y Chilca. El panel registra la flota, los puntos y los pedidos, rechaza la carga prohibida y propone un orden de paradas desde el depósito de Huancayo.
 
-## Qué solución construyó este equipo
+## 2. Resumen de Desempeño
 
-El servidor está en Python, sin un framework, y la interfaz es HTML. La ruta sale del vecino más cercano desde el depósito de Huancayo (−12,0689; −75,2103). El CO2 estimado usa 0,18 kg por kilómetro, factor definido por Híbridos. No se usa un enrutador de terceros ni una base de datos en ejecución: el modelo de datos está documentado y el incremento de demostración guarda los registros en memoria.
+### 2.1 Alcance (Predictivo y Adaptativo)
 
-## Qué queda demostrado
+De forma predictiva se planearon quince historias y cuatro sprints. De forma adaptativa se aceptó el panel que sí corre: cinco historias. El mapa de calles no forma parte del alcance entregado.
 
-Una persona con el usuario operador entra, registra un vehículo, un punto dentro de los tres distritos y un pedido general. Si elige un explosivo o un residuo peligroso, el sistema responde con RN-016 y no guarda el pedido. Al pedir la ruta ve kilómetros, kilogramos de CO2 y los pedidos que superan la capacidad.
+### 2.2 Calidad
 
-## Qué no debe decirse en la defensa
+Ocho pruebas unitarias en verde. Un flujo Playwright en Chromium en verde. OWASP y WCAG quedaron revisados sobre el código real. SonarQube no se ejecutó.
 
-No hay mapa de calles, no hay reoptimización, no hay informe de SonarQube ejecutado, no hay puntaje SUS y no hay URL pública. El video de cinco minutos lo graba el equipo; en el repositorio está el guion.
+### 2.3 Cronograma
 
-## Cierre de gestión
+Inicio 11/09/2026. Cierre previsto 05/11/2026. SPI = 0,3333.
 
-BAC USD 10.175,20. Valor ganado USD 3.391,73. Costo imputado USD 3.825,00. SPI 0,3333. CPI 0,8867. La recomendación es aceptar el núcleo como el alcance real del curso y tratar el resto como trabajo no entregado, no como funcionalidad oculta.
+### 2.4 Costo
+
+BAC USD 10.175,20. EV USD 3.391,73. AC USD 3.825,00. CPI = 0,8867.
+
+## 3. Resumen de Riesgos, Incidentes y Impedimentos
+
+La línea recta no es la calle. La muestra de usabilidad tiene tres personas. No hay URL pública: la demostración es local, en el puerto 5173 con la API en el 8765.
+
+## 4. Evaluación del Éxito y Cierre
+
+El éxito de este cierre es el panel demostrable y los documentos que dicen lo mismo que la pantalla. No se declara cerrado el producto completo de quince historias. El video de cinco minutos lo graba el equipo; el guion está en `docs/05 Video proyecto`.

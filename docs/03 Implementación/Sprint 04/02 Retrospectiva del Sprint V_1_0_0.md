@@ -1,4 +1,4 @@
-# Retrospectiva del Sprint
+# Retrospectiva del sprint
 
 [← Volver al README Principal](../../../README.md)
 
@@ -9,21 +9,38 @@
 | Periodo | 23/10/2026 al 05/11/2026 |
 | Versión | 1.0.0 |
 
-## Seguir
+## ¿Qué aprendimos?
 
-- Escribir la regla en Python y acompañarla de una prueba antes de decir que la historia está hecha.
-- Mantener el ámbito en El Tambo, Huancayo y Chilca.
+La pantalla se puede defender cuando el mapa, la página de pedidos y la cifra de CO2 están en el mismo panel. También aprendimos a no copiar la solución de otro grupo: ellos enrutan por calle; Híbridos declara la línea recta y el factor 0,18.
 
-## Dejar
+## ¿Qué estamos haciendo bien?
 
-- No copiar cifras de otro proyecto del mismo caso. La solución de Híbridos es el servidor Python, el factor 0,18 kg CO2/km y la distancia en línea recta.
-- No marcar como hecho un mapa, un tablero de Jira o una muestra de usabilidad que el equipo no tiene.
+- La regla de los tres distritos y la de la carga prohibida están en Python.
+- El contador de intentos se revisa al empezar la sesión.
+- El mapa se carga cuando hace falta, no en el ingreso.
 
-## Empezar
+## ¿Qué podemos hacer mejor?
 
-- Instalar los navegadores de Playwright y ejecutar `pruebas/flujo-registro.spec.js` cuando el equipo vaya a grabar la defensa.
-- Conseguir cinco respuestas reales del cuestionario SUS antes de publicar un puntaje.
+### Personas
 
-## Acuerdo
+Yimer concentra la narración. Bryan y Josemaria tienen que poder repetir la ruta sin depender de una sola persona.
 
-Yimer Edyson Zevallos Melendres revisa que el guion del video diga solo lo que la pantalla hace. Bryan Antony Pomachagua Yapias y Josemaria Piero Cajamalqui Dávila contrastan ese guion con el formulario antes de grabar.
+### Relaciones
+
+Se muestra primero el panel y después se explica. El discurso no se adelanta a la pantalla.
+
+### Procesos
+
+Cada historia marcada como hecha necesita una captura en `evidencias/` del mismo día.
+
+### Herramientas
+
+Falta ejecutar SonarQube. Firefox y WebKit no están en la corrida del 30/11/2026.
+
+### Acciones a realizar
+
+| Acción | Responsable |
+|---|---|
+| Repetir la ruta HYB-101 antes de grabar | Zevallos Melendres, Yimer Edyson |
+| Confirmar que un explosivo sigue rechazado | Pomachagua Yapias, Bryan Antony |
+| Recorrer el panel con teclado | Cajamalqui Dávila, Josemaria Piero |

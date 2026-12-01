@@ -16,7 +16,7 @@ Secuencia: Sprint 01 → Sprint 02 → Sprint 03 → Sprint 04 → este informe.
 
 El panel no es la arquitectura PERN de otro equipo del mismo caso. Híbridos mantiene la API en Python y el cálculo de ruta propio. Las ocho intervenciones de abajo están en este repositorio.
 
-## 1.1 Introducción y propósito
+## 1.1 Introducción y propósito del informe
 
 La eficiencia del panel influye en el consumo del navegador y del servidor de demostración. Cada kilobyte que no viaja y cada lista que no se devuelve completa reducen trabajo en la máquina del operador.
 
@@ -31,7 +31,7 @@ Pantalla de entrada auditada:
 
 ![Ingreso al panel de EcoLogística](../../../evidencias/02-login.png)
 
-## 1.2 Diagnóstico inicial
+## 1.2 Diagnóstico inicial del proyecto (métricas previas)
 
 El primer incremento era un solo HTML, un CSS y un JavaScript, servidos sin comprimir y sin separar el mapa. Servía para registrar, pero devolvía las colecciones enteras y no tenía política de caché.
 
@@ -53,13 +53,13 @@ Problemas de ese estado:
 - No había `Cache-Control` distinto para HTML y para la API.
 - No había mapa, así que la persona no veía si el punto caía en el valle.
 
-## 1.3 Las ocho intervenciones
+## 1.3 Detalle técnico de las 8 optimizaciones implementadas
 
-### 1. Proyección de la respuesta
+### 1. Optimización de consultas (proyección de campos)
 
 La API no guarda ni devuelve la clave. Cada pedido que sale en el listado lleva identificador, punto, distrito, peso, descripción, tipo y estado. El equivalente, en este diseño, a no hacer un `SELECT *` con columnas de seguridad.
 
-### 2. Paginación de 12
+### 2. Paginación de datos en backend y frontend
 
 `paginar` en `src/backend/ecologistica/reglas.py` corta la lista en páginas de 12. El panel de pedidos muestra el total y los botones anterior y siguiente.
 
@@ -67,11 +67,11 @@ La demostración cargó 14 pedidos. La primera página muestra 12 y la segunda, 
 
 ![Pedidos: 14 registros, 12 por página](../../../evidencias/04-pedidos.png)
 
-### 3. Icono vectorial
+### 3. Compresión y optimización de imágenes / assets livianos
 
 El formulario no tenía marca. El panel usa `frontend/public/marca.svg` (376 bytes) como icono. No hay un banner PNG ni JPEG.
 
-### 4. Carga diferida del mapa
+### 4. Carga diferida (lazy loading) y code splitting
 
 `Panel.jsx` abre Resumen, Vehículos, Puntos, Pedidos y Ruta con `React.lazy`. El paquete de Leaflet no entra en la primera descarga del ingreso.
 
@@ -88,23 +88,23 @@ Construcción del 30/11/2026 (`npm run build`):
 
 El ingreso no espera el mapa. Puntos y Ruta sí lo piden, porque ahí se usa.
 
-### 5. Dependencias del panel
+### 5. Depuración de dependencias
 
 El `package.json` del panel declara React, React DOM y Leaflet. No arrastra una librería de componentes ni un segundo cliente de mapas. Vite parte React y Leaflet en fragmentos distintos (`manualChunks` en `vite.config.js`).
 
-### 6. Menos solicitudes decorativas
+### 6. Reducción de solicitudes HTTP / SVG
 
 No hay fuentes descargadas ni imágenes de stock. La tipografía es la del sistema. La única imagen propia es el SVG de la marca. Las teselas del mapa salen de OpenStreetMap únicamente cuando la persona abre Puntos o Ruta.
 
-### 7. Caché
+### 7. Estrategia de caché (Cache-Control)
 
 Los archivos estáticos que sirve la API llevan `Cache-Control: public, max-age=3600`. El JSON de sesión, pedidos y rutas lleva `Cache-Control: no-store`, para que un pedido nuevo no quede guardado como si fuera un archivo.
 
-### 8. Gzip en la API
+### 8. Compresión Gzip en la API
 
 Si el cliente anuncia `Accept-Encoding: gzip` y el JSON supera 180 bytes, `servidor.py` lo comprime y responde `Content-Encoding: gzip`. El listado de 12 pedidos entra en ese caso.
 
-## 1.4 Comparación
+## 1.4 Tabla comparativa de métricas ANTES vs. DESPUÉS
 
 | Indicador | Formulario inicial | Panel del 30/11/2026 |
 |---|---|---|
@@ -118,7 +118,17 @@ Si el cliente anuncia `Accept-Encoding: gzip` y el JSON supera 180 bytes, `servi
 
 El panel pesa más que el formulario porque ahora incluye React y, bajo demanda, el mapa. La ganancia está en no mandar el mapa en el ingreso, no devolver más de 12 pedidos y comprimir el JSON.
 
-## 1.5 Ruta medida en la demostración
+## 1.5 Análisis de impacto ambiental y eficiencia energética
+
+### Escenario del formulario inicial
+
+El formulario pesaba 10,3 kB y no tenía mapa ni paginación.
+
+### Escenario del panel
+
+El ingreso no descarga Leaflet. El mapa, de 43,40 kB gzip, se pide al abrir Puntos o Ruta.
+
+### Proyección del viaje de demostración
 
 Con el vehículo HYB-101 (800 kg) y los 14 pedidos de demostración, la propuesta del 30/11/2026 fue:
 
@@ -136,7 +146,9 @@ El factor 0,18 kg/km es un supuesto de Híbridos para un furgón liviano. No es 
 
 Si esa ruta se repitiera 200 días al año, la emisión de este viaje sería 2,054 × 200 = 410,8 kg CO2 al año. Es una proyección del viaje de demostración, no de toda la operación de Huancayo.
 
-## 1.6 Evidencias
+## 1.6 Evidencias visuales de validación
+
+### Índice de evidencias
 
 | Archivo | Qué muestra |
 |---|---|

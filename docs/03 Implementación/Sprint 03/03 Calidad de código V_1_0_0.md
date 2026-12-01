@@ -1,4 +1,4 @@
-# Calidad de código
+# Evaluación de Calidad de Código — SonarQube
 
 [← Volver al README Principal](../../../README.md)
 
@@ -10,31 +10,43 @@
 | Versión | 1.0.0 |
 | Fecha | 30/11/2026 |
 
-## Alcance medido
+## Alcance y método
 
-Se revisó el incremento que está en el repositorio: `src/backend/ecologistica` y `src/frontend`. No hay un servidor de SonarQube configurado con token en este proyecto, así que este informe no inventa un Quality Gate ni un porcentaje de cobertura de esa herramienta. El archivo `sonar-project.properties` solo deja preparado el análisis para cuando el equipo tenga SonarCloud.
+Se revisó `src/backend/ecologistica` y `frontend/src`. No hay un servidor de SonarQube con token en este proyecto, así que no se publica un Quality Gate ni un porcentaje de cobertura de esa herramienta. `sonar-project.properties` deja el análisis listo para cuando el equipo tenga SonarCloud. La evidencia ejecutada es la de las pruebas.
 
-## Evidencia que sí se ejecutó
+## 1. Resumen ejecutivo de Quality Gate
 
-El 30/11/2026, desde `src/backend`:
+Estado: no ejecutado en SonarQube. El criterio interno de este sprint es que las 8 pruebas unitarias pasen y que un pedido prohibido no quede guardado. Ese criterio se cumplió el 30/11/2026.
 
-```text
-python -m unittest tests.test_reglas
-Ran 8 tests in 0.002s
-OK
-```
+### Comparación con el snapshot del formulario
 
-Las ocho pruebas cubren el contador de intentos al iniciar la sesión, el bloqueo de 15 minutos, la carga prohibida, la geolocalización de los tres distritos, el pedido que no se guarda y la propuesta de ruta que respeta la capacidad.
+El formulario inicial no separaba reglas y pantalla. El panel separa `reglas.py` de las vistas y carga el mapa aparte. No hay un snapshot Sonar anterior contra el cual restar issues.
 
-## Hallazgos de la lectura del código
+## 2. Métricas principales
+
+| Medida | Resultado del 30/11/2026 |
+|---|---|
+| Pruebas unitarias | 8, resultado OK |
+| Flujo Playwright en Chromium | 1, resultado OK, 1,6 s |
+| Quality Gate Sonar | No ejecutado |
+| Cobertura publicada por Sonar | No existe |
+
+### Hallazgos de la lectura del código
 
 | Hallazgo | Dónde | Efecto |
 |---|---|---|
-| La clave se guarda con SHA-256 y sin sal | `servicio.py` | Sirve para la demostración local. No es un almacenamiento de contraseñas para producción. |
-| Los datos viven en memoria | `Servicio` | Al reiniciar el proceso se pierden vehículos, puntos y pedidos. |
-| La ruta no usa la red vial | `proponer_paradas` | El orden y los kilómetros no representan calles. |
-| Las listas de la API se cortan en 12 ítems | `paginar` | Evita devolver colecciones completas en una sola respuesta. |
+| SHA-256 sin sal | `servicio.py` | Vale para la demostración. No es un almacenamiento de producción. |
+| Datos en memoria | `Servicio` | Al reiniciar el proceso se pierden los registros nuevos. |
+| Ruta en línea recta | `proponer_paradas` | Los kilómetros no son la calle. |
 
-## Quality Gate
+## 3. Plan de remediación y deuda técnica
 
-Estado: no ejecutado en SonarQube. El criterio interno del equipo para este sprint es que las 8 pruebas pasen y que un pedido prohibido no quede persistido. Ese criterio se cumplió en la ejecución local.
+1. Ejecutar SonarCloud cuando haya token y guardar la captura en `evidencias/`.
+2. Sustituir el hash de demostración antes de cualquier despliegue real.
+3. No marcar el mapa de calles como hecho mientras la distancia siga siendo en línea recta.
+
+## Control de cambios
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0.0 | 30/11/2026 | Informe con el método real: pruebas locales, sin Quality Gate inventado |

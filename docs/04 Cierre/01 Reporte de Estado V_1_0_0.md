@@ -1,4 +1,4 @@
-# Reporte de Estado
+# Reporte de Estado del Proyecto (Status Report)
 
 [← Volver al README Principal](../../README.md)
 
@@ -7,33 +7,32 @@
 | Proyecto | EcoLogística |
 | Equipo | Híbridos |
 | Director | Zevallos Melendres, Yimer Edyson |
-| Integrantes | Pomachagua Yapias, Bryan Antony; Cajamalqui Dávila, Josemaria Piero |
-| Curso | Taller de Proyectos 2, NRC 30142 |
 | Fecha de corte | 05/11/2026 |
 | Versión | 1.0.0 |
 
-## Estado del alcance
+## 1. Información de Alcance
 
-De las historias US-001 a US-015, el incremento ejecutable cierra cinco:
+El incremento ejecutable cubre el ingreso, los vehículos, los puntos WGS84 de El Tambo, Huancayo y Chilca, los pedidos de carga general y la propuesta de ruta. Quedan fuera la administración de usuarios, el trazado por calles, la reoptimización, el seguimiento de entregas y los reportes exportables.
 
-- US-001 inicio de sesión, con el contador evaluado al empezar.
-- US-003 registro de vehículos.
-- US-004 puntos de entrega en WGS84, solo El Tambo, Huancayo y Chilca.
-- US-005 pedidos de carga general. La carga prohibida se rechaza.
-- US-006 propuesta de ruta por vecino más cercano, con tope de capacidad y factor 0,18 kg CO2/km.
+## 2. Información de Cronograma
 
-Quedan sin construir la administración de usuarios, el mapa de calles, la reoptimización, el seguimiento de entregas, los indicadores agregados y la auditoría.
+La línea base cerraba el 05/11/2026, al terminar el cuarto sprint de 14 días. En esa fecha el panel ya se demuestra, pero no cubre las quince historias previstas. SPI = 0,3333.
 
-## Estado del cronograma
+## 3. Información de Costos
 
-La línea base cerraba el 05/11/2026. En esa fecha el producto no cubre las quince historias. El trabajo entregado es el núcleo de registro más la propuesta de ruta.
+| Concepto | USD |
+|---|---|
+| BAC | 10.175,20 |
+| EV (5 de 15 historias) | 3.391,73 |
+| AC imputado | 3.825,00 |
+| CV | −433,27 |
 
-## Estado del costo
+No se contrató nube ni licencias. El detalle está en el reporte EVM.
 
-El presupuesto base (BAC) es USD 10.175,20. No se contrató nube ni licencias. El costo imputado a la fecha es la porción de mano de obra del núcleo: USD 3.825,00, el 45 % de los USD 8.500 de personal del presupuesto. El detalle del valor ganado está en el reporte EVM.
+## 4. Proyección (Look Ahead)
 
-## Estado de los riesgos que siguen abiertos
+Si el alcance se acepta como el panel actual, no hace falta más presupuesto. Si se exigen el mapa de calles y la reoptimización, la estimación que combina costo y plazo sube a USD 26.775,06.
 
-- La distancia en línea recta puede alejarse de la calle real.
-- No hay tablero Jira del equipo, así que no hay capturas de ese tablero.
-- La muestra de usabilidad tiene tres integrantes y no alcanza cinco participantes.
+## 5. Riesgos, Incidentes y Comentarios
+
+La distancia en línea recta puede alejarse de la calle. No hay tablero Jira del equipo, así que los radiadores están en tablas y no en capturas de otra cuenta. La muestra SUS sigue en tres integrantes.

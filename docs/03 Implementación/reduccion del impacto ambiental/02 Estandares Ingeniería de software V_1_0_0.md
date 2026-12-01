@@ -43,7 +43,7 @@ La evidencia de esta versión son las capturas del panel, no un puntaje de Light
 | Arquitectura y caché | Vistas diferidas. Los estáticos llevan `Cache-Control: public, max-age=3600`. La API lleva `no-store`. |
 | Transferencia de red | Gzip en el JSON grande y páginas de 12. Las teselas del mapa solo se piden en Puntos y en Ruta. |
 
-## 2.2 Buenas prácticas del equipo
+## 2.2 Buenas prácticas y guía de desarrollo verde
 
 ### Normas de la API en Python
 
@@ -84,7 +84,7 @@ jobs:
         run: python -c "from pathlib import Path; raiz=Path('frontend'); skip={'node_modules','dist'}; total=sum(p.stat().st_size for p in raiz.rglob('*') if p.is_file() and not (set(p.parts)&skip)); print(total); raise SystemExit(0 if total < 1100000 else 1)"
 ```
 
-## 2.3 Matriz de estándares y optimizaciones
+## 2.3 Matriz de mapeo directo: estándares vs. optimizaciones
 
 | # | Optimización en EcoLogística | ISO/IEC 25010 | Principio GSF | Pauta W3C |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ jobs:
 | 7 | Caché de estáticos y `no-store` en la API | Comportamiento temporal | Eficiencia energética | Caché |
 | 8 | Gzip en el JSON | Capacidad | Eficiencia de carbono | Transferencia de red |
 
-## 2.4 Dónde queda cada pieza
+## 2.4 Secuencia de entrega
 
 | Pieza | Ruta |
 |---|---|

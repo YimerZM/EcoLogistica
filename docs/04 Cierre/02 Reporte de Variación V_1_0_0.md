@@ -1,4 +1,4 @@
-# Reporte de Variación
+# Reporte de Variación (Variance Report)
 
 [← Volver al README Principal](../../README.md)
 
@@ -9,28 +9,14 @@
 | Fecha de corte | 05/11/2026 |
 | Versión | 1.0.0 |
 
-## Línea base
+## 1. Variación de Cronograma
 
-| Concepto | Base |
-|---|---|
-| Cierre previsto | 05/11/2026 |
-| Historias previstas | US-001 a US-015 |
-| BAC | USD 10.175,20 |
-| Ámbito | El Tambo, Huancayo y Chilca |
-| Geolocalización | WGS84. El GPS del vehículo quedó fuera |
+El plan era cerrar US-001 a US-015 el 05/11/2026. Se entregaron 5 historias. PV = USD 10.175,20 y EV = USD 3.391,73. SV = USD −6.783,47. El calendario de cuatro sprints se cumplió como ritmo; el alcance no.
 
-## Variación de alcance
+## 2. Variación de Costo
 
-Se entregaron 5 de 15 historias. La variación es de 10 historias no construidas. La causa es que el equipo sostuvo el núcleo de registro y una propuesta de ruta propia, y no alcanzó el mapa, la reoptimización ni los indicadores.
+AC = USD 3.825,00, el 45 % de los USD 8.500 de personal. CV = USD −433,27. El núcleo costó un poco más que el tercio del BAC que representa. Licencias y nube quedaron en cero.
 
-## Variación de cronograma
+## 3. Variación de Calidad
 
-El calendario de cuatro sprints de 14 días se cumplió como ritmo de trabajo, no como entrega del alcance completo. Al 05/11/2026 el valor planificado es el BAC completo y el valor ganado es un tercio. SV = USD -6.783,47.
-
-## Variación de costo
-
-Se imputan USD 3.825,00. El valor de lo construido es USD 3.391,73. CV = USD -433,27: el núcleo costó un poco más de lo que representa dentro del presupuesto total, porque el presupuesto también financiaba historias que no se entregaron y ese dinero no se gastó, pero la fracción gastada ya supera el tercio del BAC.
-
-## Variación de calidad
-
-Las 8 pruebas unitarias pasan. No hay informe de SonarQube ejecutado ni SUS con cinco participantes. Esas dos ausencias son variación contra la consigna, y se dejan visibles.
+Las 8 pruebas unitarias pasan y el flujo de Playwright en Chromium pasó el 30/11/2026 (1 prueba, 1,6 s). No hay Quality Gate de SonarQube ejecutado ni SUS con cinco participantes. Esas dos ausencias son la variación contra la consigna.

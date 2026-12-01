@@ -1,4 +1,4 @@
-# Radiadores de Información
+# Radiadores de Información (Information Radiators)
 
 [← Volver al README Principal](../../README.md)
 
@@ -9,41 +9,42 @@
 | Fecha | 05/11/2026 |
 | Versión | 1.0.0 |
 
-No hay capturas de Jira en este repositorio. El equipo no publica un tablero que no es suyo. Los radiadores de abajo se arman con las historias y con el resultado de las pruebas.
+No hay capturas de Jira. Estos radiadores usan las historias del equipo.
 
-## Burndown del alcance comprometido
-
-Quince historias al inicio. Cada sprint cierra las que el incremento realmente contiene.
+## 1. Burndown Chart (Trabajo Restante)
 
 | Corte | Historias restantes |
 |---|---|
-| Inicio, 11/09/2026 | 15 |
-| Fin del Sprint 1, 24/09/2026 | 15 (el sprint dejó especificación, no código) |
-| Fin del Sprint 2, 08/10/2026 | 11 |
-| Fin del Sprint 3, 22/10/2026 | 10 |
-| Corte del 05/11/2026 | 10 |
+| 11/09/2026 | 15 |
+| 24/09/2026 | 15 |
+| 08/10/2026 | 11 |
+| 22/10/2026 | 10 |
+| 05/11/2026 | 10 |
 
-## Burnup
+## 2. Burnup Chart (Trabajo Completado y Cambios de Alcance)
 
-| Corte | Historias hechas | Historias previstas al cierre |
+| Corte | Historias hechas | Alcance previsto |
 |---|---|---|
 | 24/09/2026 | 0 | 15 |
 | 08/10/2026 | 4 | 15 |
 | 22/10/2026 | 5 | 15 |
 | 05/11/2026 | 5 | 15 |
 
-La línea de hecho se separa de la línea prevista desde el Sprint 1 y no vuelve a juntarse.
+El alcance previsto no cambió. La línea de hecho se separa desde el Sprint 1.
 
-## Kanban del incremento
+## 3. Task Board / Tablero Kanban
 
 | Por hacer | En curso | Hecho |
 |---|---|---|
-| US-002, US-007, US-008, US-009 a US-015 | Ninguna al corte | US-001, US-003, US-004, US-005, US-006 |
+| Usuarios, mapa de calles, reoptimización, entregas, reportes | Ninguna al corte | Ingreso, vehículos, puntos, pedidos, ruta |
 
-## Ánimo del equipo
+## 4. Mood Chart (Estado de Ánimo del Equipo)
 
-En la retrospectiva del Sprint 4 el acuerdo fue no marcar como hecho lo que no está en la pantalla. Ese acuerdo baja la tensión de la defensa: se muestra el registro y la ruta, y se dice qué falta.
+En la retrospectiva del Sprint 4 el acuerdo fue no marcar como hecho lo que la pantalla no muestra. Ese acuerdo baja la tensión de la defensa.
 
-## Pruebas
+## 5. Tableros de Retrospectiva
 
-El radiador técnico vigente es la salida de `python -m unittest tests.test_reglas`: 8 pruebas, OK, medida el 30/11/2026.
+| Sprint | Seguir | Dejar | Empezar |
+|---|---|---|---|
+| 3 | Reglas en Python | No presentar herramientas de apoyo como stack | Medir con las pruebas que sí existen |
+| 4 | Una prueba por cada historia que se declare hecha | No copiar cifras de otro grupo | Instalar Firefox y WebKit antes de publicar esos resultados |
