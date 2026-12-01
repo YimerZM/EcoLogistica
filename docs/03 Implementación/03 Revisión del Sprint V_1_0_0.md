@@ -1,6 +1,6 @@
 # Revisión del sprint
 
-La versión vigente de los sprints está en [Sprint 1](Sprint_1/03%20Revisión%20del%20Sprint%20V_1_0_0.md) y [Sprint 2](Sprint_2/03%20Revisión%20del%20Sprint%20V_1_0_0.md).
+La versión vigente de los sprints está en [Sprint 1](Sprint 01/03%20Revisión%20del%20Sprint%20V_1_0_0.md) y [Sprint 2](Sprint 02/03%20Revisión%20del%20Sprint%20V_1_0_0.md).
 
 [← Volver al README Principal](../../README.md)
 

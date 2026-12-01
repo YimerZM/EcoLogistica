@@ -65,17 +65,17 @@ El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecol
 
 ### Sprint 1 — Núcleo operativo de registros
 
-1. [01 Informe de estado del proyecto V_1_0_0](docs/03%20Implementación/Sprint_1/01%20Informe%20de%20estado%20del%20proyecto%20V_1_0_0.md)
-2. [02 Registro de Impedimentos V_1_0_0](docs/03%20Implementación/Sprint_1/02%20Registro%20de%20Impedimentos%20V_1_0_0.md)
-3. [03 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint_1/03%20Revisión%20del%20Sprint%20V_1_0_0.md)
-4. [04 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint_1/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
+1. [01 Informe de estado del proyecto V_1_0_0](docs/03%20Implementación/Sprint%2001/01%20Informe%20de%20estado%20del%20proyecto%20V_1_0_0.md)
+2. [02 Registro de Impedimentos V_1_0_0](docs/03%20Implementación/Sprint%2001/02%20Registro%20de%20Impedimentos%20V_1_0_0.md)
+3. [03 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2001/03%20Revisión%20del%20Sprint%20V_1_0_0.md)
+4. [04 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2001/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 
 ### Sprint 2 — Incremento ejecutable del núcleo operativo
 
-1. [01 Informe de estado del proyecto V_1_0_0](docs/03%20Implementación/Sprint_2/01%20Informe%20de%20estado%20del%20proyecto%20V_1_0_0.md)
-2. [02 Registro de Impedimentos V_1_0_0](docs/03%20Implementación/Sprint_2/02%20Registro%20de%20Impedimentos%20V_1_0_0.md)
-3. [03 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint_2/03%20Revisión%20del%20Sprint%20V_1_0_0.md)
-4. [04 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint_2/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
+1. [01 Informe de estado del proyecto V_1_0_0](docs/03%20Implementación/Sprint%2002/01%20Informe%20de%20estado%20del%20proyecto%20V_1_0_0.md)
+2. [02 Registro de Impedimentos V_1_0_0](docs/03%20Implementación/Sprint%2002/02%20Registro%20de%20Impedimentos%20V_1_0_0.md)
+3. [03 Revisión del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2002/03%20Revisión%20del%20Sprint%20V_1_0_0.md)
+4. [04 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2002/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 
 ### Sprint 3 — Propuesta de ruta, calidad, OWASP y WCAG
 
@@ -91,8 +91,6 @@ El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecol
 2. [02 Retrospectiva del Sprint V_1_0_0](docs/03%20Implementación/Sprint%2004/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md)
 3. [03 Analisis PlayWrigth V_1_0_0](docs/03%20Implementación/Sprint%2004/03%20Analisis%20PlayWrigth%20V_1_0_0.md)
 4. [04 Usabilidad V_1_0_0](docs/03%20Implementación/Sprint%2004/04%20Usabilidad%20V_1_0_0.md)
-
-La misma revisión del Sprint 4 está en `docs/03 Inplementación/Sprint 4/` para la ruta que pide la consigna.
 
 ### Impacto ambiental
 
