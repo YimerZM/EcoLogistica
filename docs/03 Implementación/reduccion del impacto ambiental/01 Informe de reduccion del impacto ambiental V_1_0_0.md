@@ -142,7 +142,7 @@ Con el vehículo HYB-101 (800 kg) y los 14 pedidos de demostración, la propuest
 
 ![Ruta propuesta sobre Huancayo, El Tambo y Chilca](../../../evidencias/06-ruta.png)
 
-El factor 0,18 kg/km es un supuesto de Híbridos para un furgón liviano. No es un inventario de la flota ni un cálculo SWDM del tráfico de red. La distancia no sigue la calle: el trazo del mapa es la línea recta entre el depósito (−12,0689; −75,2103) y las paradas.
+El factor 0,18 kg/km es un supuesto de Híbridos para un furgón liviano. No es un inventario de la flota ni un cálculo SWDM del tráfico de red. El CO₂ no sigue la calle: usa la línea recta entre el depósito (−12,0689; −75,2103) y las paradas. El mapa puede dibujar además el trazo de calle; esa línea no cambia los 11,41 km ni los 2,054 kg.
 
 Si esa ruta se repitiera 200 días al año, la emisión de este viaje sería 2,054 × 200 = 410,8 kg CO2 al año. Es una proyección del viaje de demostración, no de toda la operación de Huancayo.
 

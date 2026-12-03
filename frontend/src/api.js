@@ -7,6 +7,7 @@ export async function api(ruta, opciones = {}) {
   if (respuesta.status === 401) {
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("sesion");
+    window.dispatchEvent(new Event("sesion-vencida"));
   }
   return cuerpo;
 }

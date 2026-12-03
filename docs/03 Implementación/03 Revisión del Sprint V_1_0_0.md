@@ -18,7 +18,7 @@ La versión vigente de los sprints está en [Sprint 1](Sprint 01/03%20Revisión%
 
 | ID | Como | Resultado demostrado |
 |---|---|---|
-| US-001 | Operador | Con `operador@ecologistica.test` y la clave de prueba, la sesión se abre. Una clave incorrecta no abre la sesión. Si el bloqueo de 15 minutos ya venció, el contador vuelve a cero al iniciar el intento, antes de validar la clave. |
+| US-001 | Operador | Con `yimer.zevallos@gmail.com` y la clave de prueba, la sesión se abre. Una clave incorrecta no abre la sesión. Si el bloqueo de 15 minutos ya venció, el contador vuelve a cero al iniciar el intento, antes de validar la clave. |
 | US-003 | Operador | Se registra la placa y la capacidad en kilogramos. Una placa repetida se rechaza. |
 | US-004 | Operador | Se registra un punto con latitud y longitud. El método guardado es WGS84. Un distrito distinto de El Tambo, Huancayo o Chilca se rechaza. |
 | US-005 | Operador | Un pedido de carga general queda en estado PENDIENTE. Un pedido marcado como explosivo o residuo peligroso no se guarda. |

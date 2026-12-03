@@ -34,7 +34,7 @@ BAC USD 10.175,20. EV USD 3.391,73. AC USD 3.825,00. CPI = 0,8867.
 
 ## 3. Resumen de Riesgos, Incidentes y Impedimentos
 
-La línea recta no es la calle. La muestra de usabilidad tiene tres personas. No hay URL pública: la demostración es local, en el puerto 5173 con la API en el 8765.
+La cifra de CO₂ no es la calle: sale de la línea recta. El mapa puede mostrar además el trazo de calle. La muestra de usabilidad tiene tres personas. No hay URL pública: la demostración es local, en el puerto 8765 con el panel ya construido.
 
 ## 4. Evaluación del Éxito y Cierre
 

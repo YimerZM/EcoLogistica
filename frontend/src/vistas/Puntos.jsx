@@ -33,7 +33,7 @@ export default function Puntos() {
 
   return (
     <section>
-      <p className="lead">Haz clic en el mapa para tomar la coordenada. Solo se aceptan puntos dentro de El Tambo, Huancayo y Chilca.</p>
+      <p className="lead">Toca el mapa para marcar la entrega. El punto tiene que caer en El Tambo, Huancayo o Chilca.</p>
       <Mapa
         puntos={lista}
         onPick={(latitud, longitud) => setMarca({ latitud: Number(latitud.toFixed(6)), longitud: Number(longitud.toFixed(6)) })}

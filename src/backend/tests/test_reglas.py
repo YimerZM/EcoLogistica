@@ -38,9 +38,9 @@ class ServicioTest(unittest.TestCase):
     def test_login_valido_despues_de_un_fallo_no_deja_el_contador_como_condicion_de_acceso(self):
         reloj = {"ahora": datetime(2026, 10, 1, 8, 0, 0)}
         servicio = Servicio(ahora=lambda: reloj["ahora"])
-        fallo = servicio.iniciar_sesion("operador@ecologistica.test", "mala")
+        fallo = servicio.iniciar_sesion("yimer.zevallos@gmail.com", "mala")
         self.assertFalse(fallo["ok"])
-        ok = servicio.iniciar_sesion("operador@ecologistica.test", "operador123")
+        ok = servicio.iniciar_sesion("yimer.zevallos@gmail.com", "operador123")
         self.assertTrue(ok["ok"])
         self.assertEqual(ok["rol"], "Operador")
 

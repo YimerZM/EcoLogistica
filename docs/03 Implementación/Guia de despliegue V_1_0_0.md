@@ -32,11 +32,11 @@ npm install
 npm run dev
 ```
 
-El panel queda en http://localhost:5173 y habla con la API por el proxy de Vite. La cuenta de demostración es `operador@ecologistica.test` / `operador123`.
+El panel de desarrollo queda en http://localhost:5173 y habla con la API por el proxy de Vite. La cuenta de demostración es `yimer.zevallos@gmail.com` / `operador123`. El botón «Ver una operación de muestra» entra con esa cuenta.
 
 ## 4. Construcción
 
-`npm run build` dentro de `frontend` genera `frontend/dist`. Si esa carpeta existe, la API también puede servir el panel construido.
+`npm run build` dentro de `frontend` genera `frontend/dist`. Si esa carpeta existe, http://127.0.0.1:8765 sirve el mismo panel: ingreso, inicio, pedidos, vehículos, conductores, rutas e indicadores. Las capturas de `evidencias/panel` salen de esa dirección.
 
 ## 5. Lo que no hay
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Ingreso from "./vistas/Ingreso";
 import Panel from "./vistas/Panel";
 
@@ -7,6 +7,12 @@ export default function App() {
     const guardada = sessionStorage.getItem("sesion");
     return guardada ? JSON.parse(guardada) : null;
   });
+
+  useEffect(() => {
+    const salir = () => setSesion(null);
+    window.addEventListener("sesion-vencida", salir);
+    return () => window.removeEventListener("sesion-vencida", salir);
+  }, []);
 
   if (!sesion) {
     return (

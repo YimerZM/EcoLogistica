@@ -4,41 +4,54 @@ Panel web del equipo Híbridos para planificar el reparto en El Tambo, Huancayo 
 
 Integrantes: Zevallos Melendres, Yimer Edyson (director), Pomachagua Yapias, Bryan Antony y Cajamalqui Dávila, Josemaria Piero. Taller de Proyectos 2, NRC 30142.
 
-La API está en Python. El panel está en React. La ruta es propia del equipo: vecino más cercano desde el depósito de Huancayo (−12,0689; −75,2103) y 0,18 kg de CO2 por kilómetro. No usa el enrutador de otro grupo del mismo caso.
+La API está en Python. El panel está en React. La ruta es propia del equipo: vecino más cercano desde el depósito de Huancayo (−12,0689; −75,2103) y 0,18 kg de CO2 por kilómetro de línea recta. El mapa puede dibujar además la calle; esa línea no cambia los kilómetros ni el CO2. No usa el enrutador ni los datos de otro grupo del mismo caso.
 
 Para recorrer toda la documentación en orden, el índice está en [docs/00 Índice de documentación.md](docs/00%20Índice%20de%20documentación.md).
 
 ## Cómo abrirlo
 
-En una terminal, desde `src/backend`:
+Desde `frontend`:
+
+```text
+npm install
+npm run build
+```
+
+Desde `src/backend`:
 
 ```text
 python -m unittest tests.test_reglas
 python -m ecologistica
 ```
 
-En otra, desde `frontend`:
+El panel queda en http://127.0.0.1:8765. Cuenta de demostración: `yimer.zevallos@gmail.com` / `operador123`. El botón «Ver una operación de muestra» llena esa cuenta y entra.
 
-```text
-npm install
-npm run dev
-```
-
-El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecologistica.test` / `operador123`.
+`npm run dev` dentro de `frontend` abre el mismo panel en http://localhost:5173 y habla con la API del puerto 8765.
 
 ## Qué hace el panel
 
-- Ingreso con bloqueo de 15 minutos evaluado al empezar la sesión.
-- Vehículos, puntos WGS84 y pedidos de carga general.
-- Rechazo de carga prohibida (RN-016) antes de guardar.
-- Pedidos paginados de 12 en 12.
-- Mapa de El Tambo, Huancayo y Chilca, y propuesta de ruta con kilómetros y CO2.
+La barra tiene seis secciones. Cada registro guarda fecha y hora.
 
-![Ingreso](evidencias/02-login.png)
+- Inicio. Pedidos, pendientes, flota, conductores, rutas y entregas. Debajo están las operaciones rápidas y la actividad con su fecha.
+- Pedidos. Cola de 12 en 12, destino en el mapa y ventana horaria. Solo se guarda carga general. Un explosivo se rechaza (RN-016). Un clic fuera de El Tambo, Huancayo o Chilca no se guarda.
+- Vehículos. Placa, kilos y litros por kilómetro. La muestra trae HYB-101 (800 kg, 0,11 L/km) y HYB-220 (1500 kg, 0,16 L/km).
+- Conductores. Nombre y correo. No tienen clave: no entran al panel. En la muestra están Josemaria Piero Cajamalqui Dávila y Bryan Antony Pomachagua Yapias.
+- Rutas. Vecino más cercano desde el depósito, con la carga que cabe. La línea verde es la ruta planificada. El CO2 sale de la línea recta a 0,18 kg por km. Los litros salen del consumo del vehículo.
+- Indicadores. Kilómetros, CO2, litros, ahorro, ventana y rutas, sin texto de relleno. Abajo: altas por día, pedidos por distrito, comparación de kilómetros y la tabla de rutas con su fecha.
 
-![Pedidos](evidencias/04-pedidos.png)
+![Ingreso](evidencias/panel/01-ingreso.png)
 
-![Ruta](evidencias/06-ruta.png)
+![Inicio](evidencias/panel/02-inicio.png)
+
+![Pedidos](evidencias/panel/03-pedidos.png)
+
+![Vehículos](evidencias/panel/04-vehiculos.png)
+
+![Conductores](evidencias/panel/05-conductores.png)
+
+![Rutas](evidencias/panel/06-rutas.png)
+
+![Indicadores](evidencias/panel/07-indicadores.png)
 
 ## Fase 01: Inicio
 
@@ -112,14 +125,15 @@ El panel queda en http://localhost:5173. Cuenta de demostración: `operador@ecol
 
 ## Video
 
-El guion de los cinco minutos está en [GUION_VIDEO.md](docs/05%20Video%20proyecto/GUION_VIDEO.md). El archivo de video lo graba el equipo.
+El guion, parte por parte, está en [GUION_VIDEO.md](docs/05%20Video%20proyecto/GUION_VIDEO.md). El archivo de video lo graba el equipo.
 
 ## Código
 
 - `frontend`: panel React del equipo.
 - `src/backend`: reglas, casos de uso y API.
 - `pruebas`: flujo de Playwright que ya pasó en Chromium el 30/11/2026 (1 prueba, 1,6 s).
-- `evidencias`: capturas de esa misma sesión.
+- `evidencias`: capturas del 30/11/2026, usadas por el informe ambiental.
+- `evidencias/panel`: capturas del panel actual, las mismas de este README.
 
 ## Código heredado del formulario
 

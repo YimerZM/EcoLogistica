@@ -1,37 +1,52 @@
 import { lazy, Suspense, useState } from "react";
+import Logo from "../Logo";
 
 const Resumen = lazy(() => import("./Resumen"));
 const Vehiculos = lazy(() => import("./Vehiculos"));
-const Puntos = lazy(() => import("./Puntos"));
+const Conductores = lazy(() => import("./Conductores"));
 const Pedidos = lazy(() => import("./Pedidos"));
 const Ruta = lazy(() => import("./Ruta"));
+const Indicadores = lazy(() => import("./Indicadores"));
 
 const VISTAS = [
-  ["resumen", "Resumen", Resumen],
-  ["vehiculos", "Vehículos", Vehiculos],
-  ["puntos", "Puntos", Puntos],
+  ["inicio", "Inicio", Resumen],
   ["pedidos", "Pedidos", Pedidos],
-  ["ruta", "Ruta", Ruta],
+  ["vehiculos", "Vehículos", Vehiculos],
+  ["conductores", "Conductores", Conductores],
+  ["rutas", "Rutas", Ruta],
+  ["indicadores", "Indicadores", Indicadores],
 ];
 
 export default function Panel({ sesion, onSalir }) {
-  const [vista, setVista] = useState("resumen");
+  const [vista, setVista] = useState("inicio");
+  const [senal, setSenal] = useState(null);
   const Actual = VISTAS.find(([id]) => id === vista)[2];
+
+  function ir(id, accion) {
+    setVista(id);
+    setSenal(accion || null);
+  }
 
   return (
     <div className="app">
       <a className="saltar" href="#contenido">Saltar al contenido</a>
       <aside className="barra">
         <div className="marca">
-          <img src="/marca.svg" alt="" width="36" height="36" />
+          <Logo size={36} />
           <div>
             <strong>EcoLogística</strong>
-            <span>Híbridos</span>
+            <span>Valle del Mantaro</span>
           </div>
         </div>
         <nav aria-label="Secciones">
           {VISTAS.map(([id, nombre]) => (
-            <button key={id} type="button" className={vista === id ? "activo" : ""} onClick={() => setVista(id)}>
+            <button
+              key={id}
+              type="button"
+              className={vista === id ? "activo" : ""}
+              aria-current={vista === id ? "page" : undefined}
+              onClick={() => ir(id)}
+            >
               {nombre}
             </button>
           ))}
@@ -41,7 +56,7 @@ export default function Panel({ sesion, onSalir }) {
       <div className="cuerpo">
         <header className="tope">
           <div>
-            <p className="sobre">Depósito Huancayo · −12,0689 · −75,2103</p>
+            <p className="sobre">Operación en vivo · depósito Huancayo</p>
             <h1>{VISTAS.find(([id]) => id === vista)[1]}</h1>
           </div>
           <div className="usuario">
@@ -52,7 +67,7 @@ export default function Panel({ sesion, onSalir }) {
         </header>
         <main id="contenido">
           <Suspense fallback={<p>Cargando sección…</p>}>
-            <Actual />
+            <Actual senal={senal} onSenal={setSenal} onIr={ir} />
           </Suspense>
         </main>
       </div>

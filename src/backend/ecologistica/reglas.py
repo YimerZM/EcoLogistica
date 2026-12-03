@@ -87,6 +87,33 @@ def proponer_paradas(paradas: list[dict], capacidad_kg: float) -> dict:
     }
 
 
+def kilometros_secuencia(paradas: list[dict]) -> float:
+    """Kilómetros de ida y vuelta al depósito en el orden recibido."""
+    kilometros = 0.0
+    previo = DEPOSITO
+    for parada in paradas:
+        kilometros += distancia_km(previo, (parada["latitud"], parada["longitud"]))
+        previo = (parada["latitud"], parada["longitud"])
+    if paradas:
+        kilometros += distancia_km(previo, DEPOSITO)
+    return kilometros
+
+
+def minutos_llegada(paradas: list[dict], inicio: str = "08:00", velocidad_km_h: float = 25) -> list[int]:
+    """Minutos desde medianoche. 25 km/h es un supuesto urbano, no tráfico en vivo."""
+    horas, minutos = (int(parte) for parte in (inicio or "08:00").split(":"))
+    reloj = horas * 60 + minutos
+    actual = DEPOSITO
+    llegadas = []
+    velocidad = velocidad_km_h if velocidad_km_h > 0 else 25
+    for parada in paradas:
+        tramo = distancia_km(actual, (parada["latitud"], parada["longitud"]))
+        reloj += tramo / velocidad * 60
+        llegadas.append(int(round(reloj)))
+        actual = (parada["latitud"], parada["longitud"])
+    return llegadas
+
+
 def paginar(items: list, pagina: int, limite: int = LIMITE_PAGINA) -> dict:
     limite = LIMITE_PAGINA if limite > LIMITE_PAGINA or limite < 1 else limite
     pagina = 1 if pagina < 1 else pagina

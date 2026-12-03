@@ -25,7 +25,7 @@ Se cerraron las cuatro historias que el Sprint 1 había dejado solo en el backlo
 
 ## Demostración del trabajo completado
 
-La demostración del 1 de octubre de 2026 se hizo en local, en http://127.0.0.1:8765, con el operador `operador@ecologistica.test`.
+La demostración del 1 de octubre de 2026 se hizo en local, en http://127.0.0.1:8765, con la cuenta `yimer.zevallos@gmail.com`.
 
 | Historia | Funcionalidad terminada | Recorrido de presentación | Evidencia |
 |---|---|---|---|

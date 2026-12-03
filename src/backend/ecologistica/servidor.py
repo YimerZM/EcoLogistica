@@ -74,8 +74,25 @@ class Manejador(BaseHTTPRequestHandler):
             return
         if ruta == "/api/pedidos":
             if self._exigir_sesion():
-                pagina = paginar(SERVICIO.pedidos, self._pagina())
+                consulta = parse_qs(urlparse(self.path).query)
+                pagina = SERVICIO.listar_pedidos(
+                    self._pagina(),
+                    consulta.get("q", [""])[0],
+                    consulta.get("estado", [""])[0],
+                )
                 self._json(200, {"ok": True, "pedidos": pagina["items"], "paginacion": pagina})
+            return
+        if ruta == "/api/conductores":
+            if self._exigir_sesion():
+                self._json(200, {"ok": True, "conductores": SERVICIO.conductores})
+            return
+        if ruta == "/api/rutas":
+            if self._exigir_sesion():
+                self._json(200, {"ok": True, "rutas": SERVICIO.rutas})
+            return
+        if ruta == "/api/resumen":
+            if self._exigir_sesion():
+                self._json(200, {"ok": True, "resumen": SERVICIO.resumen()})
             return
         self._estatico(ruta)
 
@@ -93,8 +110,16 @@ class Manejador(BaseHTTPRequestHandler):
             if not self._exigir_sesion():
                 return
             if ruta == "/api/vehiculos":
-                creado = SERVICIO.crear_vehiculo(cuerpo.get("placa", ""), float(cuerpo.get("capacidad_kg", 0)))
+                creado = SERVICIO.crear_vehiculo(
+                    cuerpo.get("placa", ""),
+                    float(cuerpo.get("capacidad_kg", 0)),
+                    float(cuerpo.get("consumo_l_km", 0.11)),
+                )
                 self._json(201, {"ok": True, "vehiculo": creado})
+                return
+            if ruta == "/api/conductores":
+                creado = SERVICIO.crear_conductor(cuerpo.get("nombre", ""), cuerpo.get("correo", ""))
+                self._json(201, {"ok": True, "conductor": creado, "mensaje": "Conductor habilitado para asignación."})
                 return
             if ruta == "/api/puntos":
                 creado = SERVICIO.crear_punto(
@@ -107,16 +132,69 @@ class Manejador(BaseHTTPRequestHandler):
                 self._json(201, {"ok": True, "punto": creado})
                 return
             if ruta == "/api/pedidos":
+                accion = cuerpo.get("accion")
+                if accion == "eliminar":
+                    SERVICIO.eliminar_pedido(int(cuerpo.get("pedido_id", 0)))
+                    self._json(200, {"ok": True, "mensaje": "Pedido quitado de la cola."})
+                    return
+                if accion == "editar":
+                    editado = SERVICIO.actualizar_pedido(
+                        int(cuerpo.get("pedido_id", 0)),
+                        cuerpo.get("descripcion", ""),
+                        float(cuerpo.get("peso_kg", 0)),
+                        cuerpo.get("tipo_carga", ""),
+                        cuerpo.get("prioridad", "Normal"),
+                        cuerpo.get("ventana_inicio", "08:00"),
+                        cuerpo.get("ventana_fin", "12:00"),
+                    )
+                    self._json(200, {"ok": True, "pedido": editado, "mensaje": "Pedido actualizado."})
+                    return
+                punto_id = int(cuerpo.get("punto_id") or 0)
+                if not punto_id:
+                    punto = SERVICIO.crear_punto(
+                        cuerpo.get("descripcion") or cuerpo.get("direccion") or "Entrega",
+                        cuerpo.get("direccion", ""),
+                        float(cuerpo.get("latitud", 0)),
+                        float(cuerpo.get("longitud", 0)),
+                        cuerpo.get("distrito", ""),
+                    )
+                    punto_id = punto["punto_id"]
                 creado = SERVICIO.crear_pedido(
-                    int(cuerpo.get("punto_id", 0)),
+                    punto_id,
                     float(cuerpo.get("peso_kg", 0)),
                     cuerpo.get("tipo_carga", ""),
                     cuerpo.get("descripcion", "Carga general"),
+                    cuerpo.get("prioridad", "Normal"),
+                    cuerpo.get("ventana_inicio", "08:00"),
+                    cuerpo.get("ventana_fin", "12:00"),
                 )
-                self._json(201, {"ok": True, "pedido": creado})
+                self._json(201, {"ok": True, "pedido": creado, "mensaje": "Pedido registrado en estado PENDIENTE."})
                 return
             if ruta == "/api/rutas":
-                propuesta = SERVICIO.proponer_ruta(int(cuerpo.get("vehiculo_id", 0)))
+                if cuerpo.get("accion") == "completar":
+                    cerrada = SERVICIO.completar_ruta(int(cuerpo.get("ruta_id", 0)))
+                    self._json(200, {"ok": True, "ruta": cerrada, "mensaje": "Ruta marcada como entregada."})
+                    return
+                ids = cuerpo.get("pedido_ids")
+                pedido_ids = None if ids is None else [int(valor) for valor in ids]
+                if cuerpo.get("guardar"):
+                    guardada = SERVICIO.guardar_ruta(
+                        int(cuerpo.get("vehiculo_id", 0)),
+                        int(cuerpo.get("conductor_id", 0)),
+                        pedido_ids or [],
+                        cuerpo.get("inicio", "08:00"),
+                        cuerpo.get("fin", "12:00"),
+                    )
+                    aviso = "Ruta planificada."
+                    if guardada["fuera_de_capacidad"]:
+                        aviso += " Parte de la carga quedó fuera por capacidad."
+                    self._json(201, {"ok": True, "ruta": guardada, "mensaje": aviso})
+                    return
+                propuesta = SERVICIO.proponer_ruta(
+                    int(cuerpo.get("vehiculo_id", 0)),
+                    pedido_ids,
+                    cuerpo.get("inicio", "08:00"),
+                )
                 self._json(200, {"ok": True, "propuesta": propuesta})
                 return
         except (TypeError, ValueError) as exc:
@@ -130,12 +208,20 @@ class Manejador(BaseHTTPRequestHandler):
         if not str(archivo).startswith(str(RAIZ_FRONTEND.resolve())) or not archivo.is_file():
             self._json(404, {"ok": False, "mensaje": "No encontrado."})
             return
-        tipos = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8"}
+        tipos = {
+            ".html": "text/html; charset=utf-8",
+            ".css": "text/css; charset=utf-8",
+            ".js": "text/javascript; charset=utf-8",
+            ".svg": "image/svg+xml",
+            ".png": "image/png",
+            ".webp": "image/webp",
+        }
         datos = archivo.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", tipos.get(archivo.suffix, "application/octet-stream"))
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Cache-Control", "public, max-age=3600")
+        cache = "no-cache" if archivo.suffix in (".html", ".svg") else "public, max-age=3600"
+        self.send_header("Cache-Control", cache)
         self.send_header("Content-Length", str(len(datos)))
         self.end_headers()
         self.wfile.write(datos)

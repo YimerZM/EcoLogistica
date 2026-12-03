@@ -21,4 +21,4 @@
 
 ## 2. Conclusiones de la Retrospectiva de Cierre
 
-Yimer Edyson Zevallos Melendres responde por que el discurso coincida con http://localhost:5173. Bryan Antony Pomachagua Yapias cuida que la regla de los tres distritos y de la carga general viva en el servidor. Josemaria Piero Cajamalqui Dávila cuida las etiquetas y los mensajes de error. Híbridos cierra un núcleo honesto para Huancayo. El mapa de calles y una muestra de usabilidad fuera del equipo quedan como trabajo no entregado.
+Yimer Edyson Zevallos Melendres responde por que el discurso coincida con el panel en http://127.0.0.1:8765. Bryan Antony Pomachagua Yapias cuida que la regla de los tres distritos y de la carga general viva en el servidor. Josemaria Piero Cajamalqui Dávila cuida las etiquetas y los mensajes de error. Híbridos cierra un núcleo honesto para Huancayo. El mapa puede dibujar la calle, pero el CO₂ oficial sigue la línea recta a 0,18 kg por km. Una muestra de usabilidad fuera del equipo sigue sin hacerse.
