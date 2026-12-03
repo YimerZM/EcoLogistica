@@ -125,7 +125,7 @@ La barra tiene seis secciones. Cada registro guarda fecha y hora.
 
 ## Video
 
-El guion, parte por parte, está en [GUION_VIDEO.md](docs/05%20Video%20proyecto/GUION_VIDEO.md). El archivo de video lo graba el equipo.
+El video de unos 5 minutos lo graba el equipo y va en [docs/05 Video proyecto](docs/05%20Video%20proyecto/README.md). Esa carpeta no guarda un guion: guarda el MP4.
 
 ## Código
 

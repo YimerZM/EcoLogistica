@@ -2,6 +2,6 @@
 
 [← Volver al README Principal](../../README.md)
 
-El guion está en [GUION_VIDEO.md](GUION_VIDEO.md). Son ocho partes, una por pantalla: ingreso, inicio, pedidos, vehículos, conductores, rutas e indicadores, más el cierre.
+Esta carpeta es el lugar del archivo de video. La consigna pide un `.mp4` de unos 5 minutos: cerca de 1 minuto de presentación del problema, la solución y a quién sirve, y cerca de 4 minutos de recorrido por el panel en ejecución.
 
-Las capturas de esas pantallas están en `evidencias/panel`. El archivo MP4 lo graba el equipo. No está en el repositorio.
+El equipo Híbridos graba ese archivo y lo deja aquí con el nombre `EcoLogistica.mp4`. El texto para leer mientras se graba no forma parte del repositorio: el profesor revisa la página, su estructura y este video, no un guion al lado del código.

@@ -28,4 +28,4 @@ Los siete reportes: estado, variación, EVM, tableros, radiadores, reporte final
 
 ## 05 Video proyecto
 
-Guion de cinco minutos. El archivo de video lo graba el equipo.
+Aquí va el MP4 de unos 5 minutos. Lo graba el equipo. No hay guion en el repositorio.
