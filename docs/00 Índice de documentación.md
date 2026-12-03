@@ -28,4 +28,4 @@ Los siete reportes: estado, variación, EVM, tableros, radiadores, reporte final
 
 ## 05 Video proyecto
 
-Aquí va el MP4 de unos 5 minutos. Lo graba el equipo. No hay guion en el repositorio.
+Ficha del MP4, enlace de Drive y recorrido de la grabación: presentación y demostración del panel.

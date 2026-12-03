@@ -125,7 +125,9 @@ La barra tiene seis secciones. Cada registro guarda fecha y hora.
 
 ## Video
 
-El video grabado está en [docs/05 Video proyecto](docs/05%20Video%20proyecto/README.md): https://drive.google.com/file/d/16bA_fljJuVYLMsI3eg-c28OFXYJmETWn/view?usp=sharing
+La evidencia audiovisual está en [docs/05 Video proyecto](docs/05%20Video%20proyecto/README.md). Ahí están el enlace de Drive, la ficha del entregable y el recorrido que muestra la grabación: presentación y demostración del panel en http://127.0.0.1:8765.
+
+- [Ver / descargar el video](https://drive.google.com/file/d/16bA_fljJuVYLMsI3eg-c28OFXYJmETWn/view?usp=sharing)
 
 ## Código
 
