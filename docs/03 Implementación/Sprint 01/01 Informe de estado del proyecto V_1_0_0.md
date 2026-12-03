@@ -40,7 +40,7 @@ En la revisión del 24 de septiembre se mostró la especificación, no una aplic
 
 1. Publicar el frontend y el backend de US-001, US-003, US-004 y US-005.
 2. Demostrar el rechazo de una clave incorrecta, de un distrito fuera del ámbito y de una carga prohibida.
-3. Adjuntar la captura de Jira del Sprint 1, recortada al tablero.
+3. La captura del tablero quedó en `docs/02 Planificación/jira-resumen.jpg`.
 
 ## Historial de versiones
 

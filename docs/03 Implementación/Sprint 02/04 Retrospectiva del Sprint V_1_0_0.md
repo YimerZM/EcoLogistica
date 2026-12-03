@@ -36,7 +36,7 @@ Antes de cada commit documental hay que marcar la consigna. El radar, las claves
 
 ### Herramientas
 
-Los documentos quedaron separados por sprint. Falta pegar en el repositorio las capturas recortadas de Jira y usar la clave de la historia en el mensaje de commit.
+Los documentos quedaron separados por sprint. Las capturas de Jira ya están en `docs/02 Planificación`. El mensaje de commit sigue usando la clave de la historia.
 
 ### Acciones a realizar
 
@@ -44,7 +44,7 @@ Los documentos quedaron separados por sprint. Falta pegar en el repositorio las 
 |---|---|---|---|---|---|
 | S2-ACT-01 | Revisar la consigna antes de cada commit documental | CAJAMALQUI DAVILA JOSEMARIA PIERO | Desde el 2026-10-09 | Pendiente | Mensaje de commit con el ítem cubierto |
 | S2-ACT-02 | Ejecutar las pruebas antes de dar por hecha una historia | POMACHAGUA YAPIAS BRYAN ANTONY | En cada incremento | En curso | `python -m unittest tests.test_reglas` |
-| S2-ACT-03 | Pegar las cinco capturas recortadas de Jira | ZEVALLOS MELENDRES YIMER EDYSON | Revisión académica | Pendiente | Imágenes solo del panel |
+| S2-ACT-03 | Pegar las capturas de Jira | ZEVALLOS MELENDRES YIMER EDYSON | 2026-12-03 | Realizada | Resumen, actividad, cronograma y backlog |
 | S2-ACT-04 | Demostrar al contratante la consulta de sus pedidos | ZEVALLOS MELENDRES YIMER EDYSON | 2026-10-15 | Pendiente | Guion de la revisión del Sprint 3 |
 
 ## Historial de versiones

@@ -60,7 +60,7 @@ El acta del 27/08/2026 autoriza un sistema web para planificar el reparto en El 
 |---|---|---|---|
 | La distancia en línea recta se aleja de la calle | Riesgo | El CO₂ no representa el recorrido de manejo | Se declara el factor 0,18 sobre la línea recta. El mapa puede mostrar la calle sin cambiar los 11,41 km ni los 2,054 kg de la muestra. |
 | Copiar datos o arquitectura de otro grupo del mismo caso | Riesgo | El docente vería dos proyectos iguales | Depósito, factor, placas, correos y capturas son de Híbridos. El otro grupo no se usa como fuente. |
-| No hay Jira ni SonarQube ejecutados | Impedimento | No hay captura ni Quality Gate para citar | Los radiadores y la calidad se escriben con lo que sí existe. El hueco se declara. |
+| SonarQube no se ejecutó | Impedimento | No hay Quality Gate para citar | La calidad se escribe con las pruebas que sí corrieron. El tablero Jira sí está capturado en `docs/04 Cierre/evidencias`. |
 | La muestra de usabilidad tiene tres personas | Impedimento | No hay puntaje SUS defendible | No se publica un número. Se dice que la muestra externa no se hizo. |
 | El Sprint 1 no dejó código de las historias | Incidente | El burndown no bajó en el primer corte | El Sprint 2 implementó las cuatro historias de registro. |
 | La API sigue en memoria y en la biblioteca estándar | Impedimento | La demostración no sobrevive a reiniciar el proceso | Se dice en la guía de despliegue. No se presenta PostgreSQL como si ya corriera. |

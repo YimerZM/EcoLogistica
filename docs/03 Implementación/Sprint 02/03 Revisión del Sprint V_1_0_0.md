@@ -39,7 +39,7 @@ Participaron ZEVALLOS MELENDRES YIMER EDYSON, POMACHAGUA YAPIAS BRYAN ANTONY y C
 1. **US-002:** gestión de usuarios y cuenta del contratante.
 2. **US-006, US-007 y US-008:** generar, visualizar y reoptimizar rutas.
 3. Sustituir el almacén en memoria por PostgreSQL y la API actual por FastAPI.
-4. Adjuntar capturas recortadas del tablero de Jira y la observación de la revisión académica.
+4. Las capturas del tablero de Jira quedaron en `docs/02 Planificación`.
 
 ## Historial de versiones
 

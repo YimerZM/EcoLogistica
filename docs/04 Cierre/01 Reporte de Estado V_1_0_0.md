@@ -52,6 +52,6 @@ El corte de valor ganado sigue siendo el 05/11/2026, la fecha de cierre del acta
 
 **Riesgos.** La línea recta puede alejarse de la calle real. El mapa avisa esa diferencia al dibujar la calle cuando el servicio responde, y el CO₂ permanece en 0,18 kg por kilómetro recto. Otro riesgo es que el discurso nombre herramientas que no están en el código. El stack que corre es React y Python de biblioteca estándar, con datos en memoria. FastAPI y PostgreSQL siguen siendo la decisión documentada, no el proceso que se demuestra.
 
-**Incidentes.** No hay tablero Jira del equipo, así que los radiadores están en tablas y diagramas de este repositorio, no en capturas de otra cuenta. La muestra de usabilidad sigue en tres personas.
+**Incidentes.** El tablero EC board está capturado en `docs/02 Planificación` y en `docs/04 Cierre/evidencias`. La muestra de usabilidad sigue en tres personas.
 
 **Comentarios.** Yimer Edyson Zevallos Melendres responde por que lo que se dice coincida con http://127.0.0.1:8765. Bryan Antony Pomachagua Yapias cuida las reglas de distrito y de carga. Josemaria Piero Cajamalqui Dávila cuida las etiquetas y los mensajes que ve el operador.

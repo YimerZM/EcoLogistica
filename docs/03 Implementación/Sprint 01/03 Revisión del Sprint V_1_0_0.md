@@ -38,7 +38,7 @@ La revisión del 24 de septiembre recorrió la especificación con el equipo: ZE
 
 1. Dejar ejecutable el incremento de US-001, US-003, US-004 y US-005.
 2. Mostrar el rechazo de credencial inválida, de distrito fuera de ámbito y de carga prohibida.
-3. Adjuntar la captura recortada del tablero de Jira.
+3. La captura del tablero quedó en `docs/02 Planificación/jira-resumen.jpg`.
 
 ## Historial de versiones
 

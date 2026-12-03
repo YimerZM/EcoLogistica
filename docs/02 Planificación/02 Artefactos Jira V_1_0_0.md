@@ -99,11 +99,9 @@ El Roadmap permitirá visualizar la evolución del proyecto desde la planificaci
 
 ## 5.2 Captura de Jira
 
-> **Insertar aquí la captura real del Roadmap de Jira.**
+Cronograma del espacio EcoLogística, tablero EC board, con las épicas EP-01 a EP-07.
 
-```text
-[PEGAR CAPTURA REAL DEL ROADMAP DE JIRA AQUÍ]
-```
+![Cronograma de Jira](jira-cronograma.png)
 
 ## 5.3 Información que debe mostrar la captura
 
@@ -149,11 +147,9 @@ Demostrar que las Historias de Usuario del proyecto se encuentran registradas en
 
 ## 6.2 Captura de Jira
 
-> **Insertar aquí la captura real del backlog de Jira.**
+Backlog del EC board. Se ven las épicas, las historias, los puntos y el estado.
 
-```text
-[PEGAR CAPTURA REAL DEL BACKLOG DE JIRA AQUÍ]
-```
+![Backlog de Jira](jira-backlog.png)
 
 ## 6.3 Elementos que deben ser visibles
 
@@ -238,11 +234,9 @@ Los Enablers técnicos se gestionarán en Jira como elementos técnicos y se asi
 
 ## 7.5 Captura de Jira
 
-> **Insertar aquí la captura real del Sprint Planning de Jira.**
+Resumen del EC board con el filtro de actividad: 2 finalizadas y 26 actualizadas, más la actividad reciente del equipo.
 
-```text
-[PEGAR CAPTURA REAL DEL SPRINT PLANNING AQUÍ]
-```
+![Actividad reciente de Jira](jira-actividad.jpg)
 
 La captura debe mostrar el **Sprint 1**, las actividades seleccionadas y, cuando sea posible, el **Sprint Goal**.
 
@@ -277,11 +271,9 @@ flowchart LR
 
 ## 8.3 Captura de Jira
 
-> **Insertar aquí la captura real del tablero Scrum activo.**
+Resumen del tablero EC board: 27 actividades, prioridad, tipos de trabajo, carga del equipo y progreso de las épicas.
 
-```text
-[PEGAR CAPTURA REAL DEL SCRUM BOARD AQUÍ]
-```
+![Resumen del tablero de Jira](jira-resumen.jpg)
 
 ## 8.4 Descripción del tablero
 
@@ -352,11 +344,11 @@ Las principales funcionalidades consideradas para el release son:
 
 ## 9.5 Captura de Jira
 
-> **Insertar aquí la captura real de Releases / Versions de Jira.**
+El cronograma de Jira muestra el horizonte de las épicas. El progreso de cada épica está en el resumen del tablero.
 
-```text
-[PEGAR CAPTURA REAL DE RELEASES / VERSIONS DE JIRA AQUÍ]
-```
+![Cronograma de las épicas](jira-cronograma.png)
+
+![Progreso de las épicas](jira-resumen.jpg)
 
 ## 9.6 Información que debe mostrar la captura
 
@@ -457,23 +449,13 @@ El estado del release deberá actualizarse directamente en Jira conforme avance 
 
 El documento debe contener cinco evidencias visuales reales obtenidas desde Jira.
 
-| Evidencia | Elemento | Estado |
-|---|---|---|
-| Evidencia 01 | Roadmap | Pendiente de captura |
-| Evidencia 02 | Backlog priorizado | Pendiente de captura |
-| Evidencia 03 | Sprint Planning y Sprint Goal | Pendiente de captura |
-| Evidencia 04 | Scrum Board activo | Pendiente de captura |
-| Evidencia 05 | Releases / Versions | Pendiente de captura |
-
-Las imágenes deberán reemplazar los espacios:
-
-```text
-[PEGAR CAPTURA REAL DEL ROADMAP DE JIRA AQUÍ]
-[PEGAR CAPTURA REAL DEL BACKLOG DE JIRA AQUÍ]
-[PEGAR CAPTURA REAL DEL SPRINT PLANNING DE JIRA AQUÍ]
-[PEGAR CAPTURA REAL DEL SCRUM BOARD AQUÍ]
-[PEGAR CAPTURA REAL DE RELEASES / VERSIONS DE JIRA AQUÍ]
-```
+| Evidencia | Elemento | Estado | Archivo |
+|---|---|---|---|
+| Evidencia 01 | Roadmap | Adjuntada | `jira-cronograma.png` |
+| Evidencia 02 | Backlog priorizado | Adjuntada | `jira-backlog.png` |
+| Evidencia 03 | Actividad del tablero | Adjuntada | `jira-actividad.jpg` |
+| Evidencia 04 | Resumen del EC board | Adjuntada | `jira-resumen.jpg` |
+| Evidencia 05 | Horizonte y progreso de las épicas | Adjuntada | `jira-cronograma.png` y `jira-resumen.jpg` |
 
 ---
 

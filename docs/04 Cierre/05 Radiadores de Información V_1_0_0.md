@@ -10,7 +10,15 @@
 | Fecha | 05/11/2026 |
 | Versión | 1.0.0 |
 
-No hay capturas de Jira de este equipo. Publicar una captura de otra cuenta sería una evidencia falsa. Los radiadores de abajo usan las historias, las fechas y las retrospectivas que sí están en `docs/03 Implementación`.
+Las capturas son del espacio EcoLogística, tablero EC board, con Yimer Edyson Zevallos Melendres, Bryan Antony Pomachagua Yapias y Josemaria Piero Cajamalqui Dávila. Los diagramas de más abajo siguen la línea del acta. Las imágenes son el tablero que el equipo tiene abierto.
+
+![Resumen del tablero](evidencias/jira-resumen.jpg)
+
+![Actividad reciente](evidencias/jira-actividad.jpg)
+
+![Cronograma](evidencias/jira-cronograma.png)
+
+![Backlog](evidencias/jira-backlog.png)
 
 ## 1. Burndown Chart (Trabajo Restante)
 

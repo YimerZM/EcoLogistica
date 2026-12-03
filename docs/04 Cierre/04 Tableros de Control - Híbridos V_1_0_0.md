@@ -14,7 +14,7 @@
 
 **Necesidades de los interesados.** El docente necesita ver si el plazo, el costo y el producto demostrable coinciden. El operador necesita ver si la sesión, el pedido y la ruta funcionan. El equipo necesita saber qué no debe nombrar en la sustentación.
 
-**Criterios de selección.** Entran solo señales que este repositorio puede mostrar: historias aceptadas, SPI, CPI y pruebas corridas. No entra un tablero de Jira que el equipo no tiene, ni un puntaje de SonarQube que no se ejecutó, ni un SUS calculado con tres personas.
+**Criterios de selección.** Entran las señales que este repositorio puede mostrar: historias aceptadas, SPI, CPI, pruebas corridas y el tablero EC board capturado en `docs/04 Cierre/evidencias`. No entra un puntaje de SonarQube que no se ejecutó ni un SUS calculado con tres personas.
 
 ## 2. Tabla Semáforo (RAG Chart) por Componente
 
@@ -63,7 +63,7 @@ xychart-beta
     bar "Hechas" [0, 4, 5, 5]
 ```
 
-El alcance previsto no cambió: sigue en 15. Lo hecho pasó de 0 a 4 y luego a 5, y se quedó ahí. No hubo crecimiento de alcance; hubo trabajo que no alcanzó la línea prevista. El equipo no tiene un diagrama acumulado de Jira. Esta serie es el flujo que sí se puede reconstruir desde los informes de sprint.
+El alcance previsto en el acta no cambió: sigue en 15. Lo hecho pasó de 0 a 4 y luego a 5, y se quedó ahí. El tablero vivo está en la captura del EC board, en `docs/04 Cierre/evidencias/jira-resumen.jpg`. Esta serie es el flujo reconstruido desde los informes de sprint.
 
 ### 3.3 Relación Costo-Cronograma (SPI vs. CPI, tamaño CSI)
 

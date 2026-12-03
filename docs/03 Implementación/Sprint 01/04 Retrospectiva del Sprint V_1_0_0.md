@@ -44,7 +44,7 @@ El repositorio solo tenía Markdown. Sin `src/frontend`, `src/backend` y `.gitig
 |---|---|---|---|---|---|
 | S1-ACT-01 | Publicar frontend y backend del núcleo operativo | POMACHAGUA YAPIAS BRYAN ANTONY | 2026-10-01 | Realizada | Carpetas `src/frontend` y `src/backend` |
 | S1-ACT-02 | Completar el acta con objetivos SMART | ZEVALLOS MELENDRES YIMER EDYSON | 2026-10-01 | Realizada | Acta versión 1.1.0 |
-| S1-ACT-03 | Adjuntar la captura recortada del tablero | CAJAMALQUI DAVILA JOSEMARIA PIERO | Revisión académica | Pendiente | Imagen solo del panel de Jira |
+| S1-ACT-03 | Adjuntar la captura recortada del tablero | CAJAMALQUI DAVILA JOSEMARIA PIERO | 2026-12-03 | Realizada | `docs/02 Planificación/jira-resumen.jpg` |
 
 ## Historial de versiones
 

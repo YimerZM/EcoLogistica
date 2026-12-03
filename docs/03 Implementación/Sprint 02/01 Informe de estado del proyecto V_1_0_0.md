@@ -41,7 +41,7 @@ La demostración del 1 de octubre de 2026 se hizo en local, en http://127.0.0.1:
 3. **US-007:** visualizar la ruta en el mapa.
 4. **US-008:** reoptimizar una ruta ante un cambio operativo.
 5. Pasar la API de la biblioteca estándar de Python a FastAPI y el almacén en memoria a PostgreSQL.
-6. Adjuntar las capturas recortadas de Jira: roadmap, backlog, sprint, tablero y release.
+6. Las capturas de Jira quedaron en `docs/02 Planificación`: cronograma, backlog, actividad y resumen.
 
 ## Historial de versiones
 
